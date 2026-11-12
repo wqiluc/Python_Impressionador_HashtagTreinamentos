@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Conteúdo interno</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style> body { padding: .75rem 1rem; background: #fff; } </style>
+</head>
+<body>
+  <div id="bloco-termos" class="oculto">
+    <span class="tag">📦 iframe nível 2</span>
+    <label class="linha" style="margin-top:.5rem"><input type="checkbox" id="aceito-termos-frame"> Aceito receber e-mails (fictícios)</label>
+  </div>
+
+  <div id="bloco-anuncio" class="oculto">
+    <span class="tag">📦 iframe "frame-anuncio"</span>
+    <h3 style="margin-top:.5rem" id="titulo-anuncio">🔥 Oferta relâmpago</h3>
+    <p class="texto-suave" id="texto-anuncio">Curso de automação com 50% de desconto (fictício).</p>
+    <button class="botao" id="botao-fechar-anuncio">✕ Fechar anúncio</button>
+    <p id="status-anuncio" class="texto-suave"></p>
+  </div>
+
+  <script>
+    const modo = new URLSearchParams(location.search).get("modo");
+    document.getElementById(modo === "anuncio" ? "bloco-anuncio" : "bloco-termos").classList.remove("oculto");
+    const botao = document.getElementById("botao-fechar-anuncio");
+    botao.addEventListener("click", () => {
+      document.getElementById("texto-anuncio").classList.add("oculto");
+      document.getElementById("status-anuncio").textContent = "Anúncio fechado.";
+    });
+  </script>
+</body>
+</html>

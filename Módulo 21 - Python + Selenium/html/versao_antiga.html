@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Portal do Cliente (versão 2023)</title>
+  <style>
+    body { font-family: Verdana, sans-serif; background: #e9eef3; margin: 0; }
+    .barra { background: #1e5aa8; color: #fff; padding: 12px 20px; font-weight: bold; }
+    .caixa { background: #fff; margin: 20px auto; width: 640px; padding: 20px; border: 1px solid #b8c4d0; }
+    .btn { padding: 8px 14px; margin-right: 6px; border: 1px solid #7a8ba0; background: #f2f4f7; cursor: pointer; }
+    .btn.azul { background: #1e5aa8; color: #fff; border-color: #1e5aa8; }
+    #msg { margin-top: 12px; color: #1e7a3a; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="barra">Portal do Cliente · v2023</div>
+  <div class="caixa">
+    <div>
+      <h2>Fatura de novembro</h2>
+      <p>Valor: <b id="valor-fatura">R$ 189,90</b> · Vencimento: 10/12</p>
+      <button class="btn" id="btn-detalhes">Ver detalhes</button>
+      <button class="btn" id="btn-2via">2ª via</button>
+      <button class="btn azul" id="btn-boleto">Baixar boleto</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+  <script>
+    document.getElementById("btn-boleto").onclick = () => { document.getElementById("msg").textContent = "Boleto baixado (versão antiga)."; };
+  </script>
+</body>
+</html>

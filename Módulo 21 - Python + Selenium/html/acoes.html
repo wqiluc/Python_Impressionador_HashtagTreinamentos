@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Ações do Mouse e Teclado</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .caixa-acao { border: 2px dashed #c7d2fe; border-radius: 12px; padding: 1.25rem; text-align: center; user-select: none; background: #fff; }
+    #caixa-duplo-clique.ativa { background: var(--sucesso-claro); border-color: var(--sucesso); }
+    #menu-contexto { position: fixed; z-index: 80; list-style: none; margin: 0; padding: .35rem; background: #fff; border: 1px solid var(--borda); border-radius: 10px; box-shadow: var(--sombra); min-width: 160px; }
+    #menu-contexto li { padding: .45rem .75rem; border-radius: 8px; cursor: pointer; }
+    #menu-contexto li:hover { background: var(--primaria-clara); }
+    .area-arraste { position: relative; height: 170px; border: 1px solid var(--borda); border-radius: 12px; background: #fafafa; overflow: hidden; }
+    #cartao-arrastavel { position: absolute; left: 16px; top: 52px; width: 130px; padding: .9rem; border-radius: 10px; background: var(--primaria); color: #fff; font-weight: 700; text-align: center; cursor: grab; user-select: none; }
+    #zona-soltar { position: absolute; right: 16px; top: 22px; width: 190px; height: 124px; border: 2px dashed #9ca3af; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--suave); text-align: center; }
+    #zona-soltar.recebeu { border-color: var(--sucesso); background: var(--sucesso-claro); color: #065f46; font-weight: 700; }
+    #botao-segurar { position: relative; overflow: hidden; }
+    #barra-segurar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: #fff; }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal">
+      <a href="index.html" class="link-menu">Início</a>
+      <div class="menu-hover" id="menu-cursos">
+        <a href="#" class="link-menu menu-gatilho" id="gatilho-cursos">Cursos ▾</a>
+        <div class="submenu" id="submenu-cursos">
+          <a href="#python" class="item-submenu" id="link-python">🐍 Python</a>
+          <a href="#selenium" class="item-submenu" id="link-selenium">🤖 Selenium</a>
+          <a href="#sql" class="item-submenu" id="link-sql">🗄️ SQL</a>
+          <a href="#powerbi" class="item-submenu" id="link-powerbi">📊 Power BI</a>
+        </div>
+      </div>
+      <a href="formulario.html" class="link-menu">Formulário</a>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <h1 class="titulo-pagina">Ações do mouse e do teclado</h1>
+    <p class="subtitulo">Coisas que um simples <code>.click()</code> não resolve. Passe o mouse em <strong>Cursos ▾</strong> no topo para abrir o menu.</p>
+    <div id="resultado-acao" class="mensagem mensagem-info">Nenhuma ação realizada ainda.</div>
+
+    <div class="grade-secoes">
+      <section class="cartao">
+        <h2>1. Dropdown especial</h2>
+        <p class="texto-suave">Não é um &lt;select&gt; — é feito de &lt;div&gt; e &lt;li&gt;.</p>
+        <div class="dropdown-custom" id="dropdown-pais">
+          <div class="dropdown-selecionado" id="pais-selecionado">Selecione um país</div>
+          <ul class="dropdown-opcoes">
+            <li data-valor="BR">🇧🇷 Brasil</li>
+            <li data-valor="PT">🇵🇹 Portugal</li>
+            <li data-valor="AR">🇦🇷 Argentina</li>
+            <li data-valor="US">🇺🇸 Estados Unidos</li>
+            <li data-valor="JP">🇯🇵 Japão</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cartao">
+        <h2>2. Duplo clique</h2>
+        <div class="caixa-acao" id="caixa-duplo-clique">Dê um <strong>duplo clique</strong> aqui<br><small>Duplos cliques: <span id="contador-duplo">0</span></small></div>
+      </section>
+
+      <section class="cartao">
+        <h2>3. Botão direito</h2>
+        <div class="caixa-acao" id="area-clique-direito">📁 relatorio_vendas.xlsx<br><small>Clique com o botão direito</small></div>
+      </section>
+
+      <section class="cartao">
+        <h2>4. Segurar o clique</h2>
+        <p class="texto-suave">Segure por 1,5 s para confirmar.</p>
+        <button class="botao botao-perigo" id="botao-segurar">🗑️ Segure para excluir<span id="barra-segurar"></span></button>
+      </section>
+
+      <section class="cartao">
+        <h2>5. Teclado (Shift, atalhos)</h2>
+        <div class="campo"><label for="campo-atalhos">Campo de teste</label><input type="text" id="campo-atalhos" placeholder="Digite algo..."></div>
+        <small id="ultima-tecla" class="texto-suave">Última combinação: —</small>
+      </section>
+    </div>
+
+    <div class="espaco"></div>
+    <section class="cartao">
+      <h2>6. Arrastar e soltar</h2>
+      <div class="area-arraste" id="area-arraste">
+        <div id="cartao-arrastavel">📦 Pedido #1024</div>
+        <div id="zona-soltar">Solte o pedido aqui<br>para marcar como enviado</div>
+      </div>
+      <small id="status-arraste" class="texto-suave">Status: aguardando</small>
+    </section>
+  </main>
+
+  <ul id="menu-contexto" class="oculto">
+    <li data-acao="Abrir">📂 Abrir</li>
+    <li data-acao="Renomear">✏️ Renomear</li>
+    <li data-acao="Excluir">🗑️ Excluir</li>
+  </ul>
+
+  <script>
+    const avisar = (texto) => { document.getElementById("resultado-acao").textContent = texto; };
+
+    // menu de hover
+    document.querySelectorAll(".item-submenu").forEach((link) => link.addEventListener("click", (e) => {
+      e.preventDefault(); avisar(`Curso escolhido no menu: ${link.textContent.trim()}`);
+    }));
+
+    // dropdown customizado
+    const dropdown = document.getElementById("dropdown-pais");
+    document.getElementById("pais-selecionado").addEventListener("click", () => dropdown.classList.toggle("aberto"));
+    dropdown.querySelectorAll("li").forEach((li) => li.addEventListener("click", () => {
+      document.getElementById("pais-selecionado").textContent = li.textContent;
+      dropdown.dataset.valor = li.dataset.valor;
+      dropdown.classList.remove("aberto");
+      avisar(`País selecionado: ${li.textContent} (${li.dataset.valor})`);
+    }));
+
+    // duplo clique
+    let duplos = 0;
+    const caixaDuplo = document.getElementById("caixa-duplo-clique");
+    caixaDuplo.addEventListener("dblclick", () => {
+      duplos++; document.getElementById("contador-duplo").textContent = duplos;
+      caixaDuplo.classList.add("ativa"); avisar(`Duplo clique detectado (${duplos}x)`);
+    });
+
+    // botão direito
+    const menuContexto = document.getElementById("menu-contexto");
+    document.getElementById("area-clique-direito").addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      menuContexto.style.left = e.clientX + "px"; menuContexto.style.top = e.clientY + "px";
+      menuContexto.classList.remove("oculto");
+    });
+    menuContexto.querySelectorAll("li").forEach((li) => li.addEventListener("click", () => {
+      menuContexto.classList.add("oculto"); avisar(`Menu de contexto: ${li.dataset.acao} → relatorio_vendas.xlsx`);
+    }));
+    document.addEventListener("click", (e) => { if (!menuContexto.contains(e.target)) menuContexto.classList.add("oculto"); });
+
+    // segurar o clique
+    const botaoSegurar = document.getElementById("botao-segurar");
+    let inicioSegurar = null, animacao = null;
+    botaoSegurar.addEventListener("mousedown", () => {
+      inicioSegurar = Date.now();
+      animacao = setInterval(() => {
+        const pct = Math.min(100, (Date.now() - inicioSegurar) / 15);
+        document.getElementById("barra-segurar").style.width = pct + "%";
+      }, 30);
+    });
+    botaoSegurar.addEventListener("mouseup", () => {
+      clearInterval(animacao);
+      const tempo = Date.now() - (inicioSegurar || Date.now());
+      document.getElementById("barra-segurar").style.width = "0";
+      avisar(tempo >= 1500 ? `Arquivo excluído ✅ (segurou ${(tempo / 1000).toFixed(1)} s)` : `Segurou só ${(tempo / 1000).toFixed(1)} s — precisa de 1,5 s`);
+      inicioSegurar = null;
+    });
+
+    // teclado
+    document.getElementById("campo-atalhos").addEventListener("keydown", (e) => {
+      const partes = [];
+      if (e.ctrlKey) partes.push("Ctrl"); if (e.metaKey) partes.push("Cmd");
+      if (e.shiftKey) partes.push("Shift"); if (e.altKey) partes.push("Alt");
+      if (!["Control", "Shift", "Alt", "Meta"].includes(e.key)) partes.push(e.key.length === 1 ? e.key.toUpperCase() : e.key);
+      document.getElementById("ultima-tecla").textContent = `Última combinação: ${partes.join(" + ")}`;
+    });
+
+    // arrastar e soltar (implementado com eventos de mouse, como muitos sites fazem)
+    const cartao = document.getElementById("cartao-arrastavel");
+    const zona = document.getElementById("zona-soltar");
+    const area = document.getElementById("area-arraste");
+    let arrastando = false, deslocX = 0, deslocY = 0;
+    cartao.addEventListener("mousedown", (e) => {
+      arrastando = true; const r = cartao.getBoundingClientRect();
+      deslocX = e.clientX - r.left; deslocY = e.clientY - r.top;
+      document.getElementById("status-arraste").textContent = "Status: arrastando...";
+    });
+    document.addEventListener("mousemove", (e) => {
+      if (!arrastando) return;
+      const a = area.getBoundingClientRect();
+      cartao.style.left = (e.clientX - a.left - deslocX) + "px";
+      cartao.style.top = (e.clientY - a.top - deslocY) + "px";
+    });
+    document.addEventListener("mouseup", () => {
+      if (!arrastando) return; arrastando = false;
+      const c = cartao.getBoundingClientRect(), z = zona.getBoundingClientRect();
+      const centroX = c.left + c.width / 2, centroY = c.top + c.height / 2;
+      const dentro = centroX > z.left && centroX < z.right && centroY > z.top && centroY < z.bottom;
+      zona.classList.toggle("recebeu", dentro);
+      zona.innerHTML = dentro ? "✅ Pedido #1024<br>enviado!" : "Solte o pedido aqui<br>para marcar como enviado";
+      document.getElementById("status-arraste").textContent = dentro ? "Status: pedido enviado" : "Status: solto fora da área";
+      if (dentro) avisar("Pedido #1024 arrastado para 'enviado' ✅");
+    });
+  </script>
+</body>
+</html>

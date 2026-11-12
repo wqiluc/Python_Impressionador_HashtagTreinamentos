@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Abas e Janelas</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal"><a href="index.html" class="link-menu">Início</a><a href="janelas.html" class="link-menu ativo">Abas e janelas</a></nav>
+  </header>
+
+  <main class="conteudo-estreito">
+    <h1 class="titulo-pagina" id="titulo-janela-principal">Central de Relatórios</h1>
+    <p class="subtitulo">Esta é a <strong>janela principal</strong>. Os botões abaixo abrem conteúdo em outras abas/janelas.</p>
+
+    <div class="grade-secoes">
+      <section class="cartao">
+        <h2>1. Link com target="_blank"</h2>
+        <p class="texto-suave">O jeito mais comum: um link que abre em nova aba.</p>
+        <a href="janela_filha.html?relatorio=vendas" target="_blank" id="link-nova-aba" class="botao botao-primario">📈 Abrir relatório de vendas</a>
+      </section>
+      <section class="cartao">
+        <h2>2. Pop-up (window.open)</h2>
+        <p class="texto-suave">Abre uma janela menor, separada.</p>
+        <button class="botao" id="botao-popup">🧮 Abrir calculadora de metas</button>
+      </section>
+      <section class="cartao">
+        <h2>3. Várias abas de uma vez</h2>
+        <p class="texto-suave">Abre os relatórios de 3 filiais.</p>
+        <button class="botao" id="botao-tres-abas">🏢 Abrir 3 filiais</button>
+      </section>
+    </div>
+
+    <div class="espaco"></div>
+    <section class="cartao">
+      <h2>📨 Mensagens recebidas das outras janelas</h2>
+      <ul id="mensagens-recebidas" class="texto-suave"><li>Nenhuma ainda.</li></ul>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("botao-popup").addEventListener("click", () => {
+      window.open("janela_filha.html?relatorio=metas", "calculadora", "width=560,height=520,left=120,top=120");
+    });
+    document.getElementById("botao-tres-abas").addEventListener("click", () => {
+      ["Recife", "São Paulo", "Porto Alegre"].forEach((filial) => {
+        window.open(`janela_filha.html?relatorio=filial&filial=${encodeURIComponent(filial)}`, "_blank");
+      });
+    });
+    // recebe mensagens enviadas pelas janelas filhas
+    const canal = new BroadcastChannel("selenium-lab-janelas");
+    let primeira = true;
+    canal.onmessage = (evento) => {
+      const lista = document.getElementById("mensagens-recebidas");
+      if (primeira) { lista.innerHTML = ""; primeira = false; }
+      lista.insertAdjacentHTML("beforeend", `<li class="mensagem-recebida">${evento.data}</li>`);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · iFrames</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    iframe { width: 100%; border: 3px solid #c7d2fe; border-radius: 12px; background: #fff; }
+    .rotulo-frame { font-family: ui-monospace, Menlo, monospace; font-size: .8rem; color: var(--primaria-escura); }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal"><a href="index.html" class="link-menu">Início</a><a href="iframes.html" class="link-menu ativo">iFrames</a></nav>
+  </header>
+
+  <main class="conteudo">
+    <h1 class="titulo-pagina" id="titulo-principal">Página principal (contexto padrão)</h1>
+    <p class="subtitulo">As caixas com borda azul são <strong>iframes</strong>: outras páginas HTML embutidas dentro desta.</p>
+
+    <section class="cartao">
+      <div class="linha">
+        <button class="botao" id="botao-principal">Botão da página principal</button>
+        <span id="resultado-principal" class="texto-suave">—</span>
+      </div>
+    </section>
+
+    <div class="espaco"></div>
+    <div class="duas" style="display:grid;grid-template-columns:3fr 2fr;gap:1rem">
+      <section>
+        <p class="rotulo-frame">&lt;iframe id="frame-cadastro" src="iframe_formulario.html"&gt;</p>
+        <iframe id="frame-cadastro" src="iframe_formulario.html" title="Cadastro na newsletter" height="440"></iframe>
+      </section>
+      <section>
+        <p class="rotulo-frame">&lt;iframe name="frame-anuncio" src="iframe_interno.html?modo=anuncio"&gt;</p>
+        <iframe name="frame-anuncio" src="iframe_interno.html?modo=anuncio" title="Anúncio" height="260"></iframe>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let cliques = 0;
+    document.getElementById("botao-principal").addEventListener("click", () => {
+      cliques++; document.getElementById("resultado-principal").textContent = `Clicado ${cliques}x na página principal`;
+    });
+  </script>
+</body>
+</html>

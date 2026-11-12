@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal do Cliente (versão 2025)</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .card-fatura { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+    .acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .acao { border: none; border-radius: 999px; padding: .55rem 1rem; font-weight: 700; cursor: pointer; background: #eef2ff; color: #3730a3; }
+    .acao--primaria { background: #4f46e5; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="topo"><span class="marca">💳 Portal do Cliente · v2025</span></header>
+  <main class="conteudo-estreito">
+    <div class="aviso-novidade mensagem mensagem-info">✨ Novo visual! Agora com atalhos mais rápidos.</div>
+    <section class="cartao">
+      <div class="card-fatura">
+        <div>
+          <span class="tag">Novembro</span>
+          <h2 class="fatura__titulo">Sua fatura</h2>
+          <p class="fatura__valor">R$ 189,90 <span class="texto-suave">· vence em 10/12</span></p>
+        </div>
+        <div class="acoes">
+          <button class="acao" type="button">Detalhes</button>
+          <button class="acao acao--primaria" type="button" data-testid="baixar-boleto" aria-label="Baixar boleto">⬇️ Baixar boleto</button>
+          <button class="acao" type="button">Pagar com Pix</button>
+        </div>
+      </div>
+      <p id="mensagem-acao" class="texto-suave"></p>
+    </section>
+  </main>
+  <script>
+    document.querySelector('[data-testid="baixar-boleto"]').onclick = () => {
+      document.getElementById("mensagem-acao").textContent = "✅ Boleto baixado (versão nova).";
+    };
+  </script>
+</body>
+</html>

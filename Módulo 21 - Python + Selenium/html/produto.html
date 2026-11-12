@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Produto</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal">
+      <a href="index.html" class="link-menu">Início</a>
+      <a href="loja.html" class="link-menu ativo">Loja</a>
+    </nav>
+  </header>
+
+  <main class="conteudo-estreito">
+    <p id="trilha"><a href="loja.html" id="voltar-loja">← Voltar para a loja</a></p>
+    <article class="cartao" id="detalhe-produto">
+      <div class="foto" id="foto-produto" style="font-size:5rem;text-align:center">❔</div>
+      <h1 id="nome-produto">Produto não encontrado</h1>
+      <p class="categoria" id="categoria-produto"></p>
+      <p class="preco" id="preco-produto"></p>
+      <p id="descricao-produto" class="texto-suave"></p>
+      <table id="ficha-tecnica"><tbody></tbody></table>
+    </article>
+  </main>
+
+  <script>
+    const produtos = {
+      1: { nome: "Fone Bluetooth Pulse", emoji: "🎧", categoria: "Áudio", preco: "R$ 189,90",
+           descricao: "Fone sem fio com cancelamento de ruído e 30h de bateria.", ficha: { Bateria: "30 horas", Conexão: "Bluetooth 5.3", Peso: "220 g" } },
+      2: { nome: "Teclado Mecânico Kraft", emoji: "⌨️", categoria: "Periféricos", preco: "R$ 349,90",
+           descricao: "Switches táteis, layout ABNT2 e iluminação RGB.", ficha: { Layout: "ABNT2", Switch: "Marrom", Conexão: "USB-C" } },
+      3: { nome: "Mouse Sem Fio Glide", emoji: "🖱️", categoria: "Periféricos", preco: "R$ 89,90",
+           descricao: "Leve, silencioso e com sensor de 4000 DPI.", ficha: { DPI: "4000", Botões: "6", Conexão: "2.4 GHz" } },
+      4: { nome: "Monitor 27\" Vista", emoji: "🖥️", categoria: "Monitores", preco: "R$ 1.299,00",
+           descricao: "Painel IPS 2K de 75 Hz, bordas finas.", ficha: { Resolução: "2560x1440", Painel: "IPS", Taxa: "75 Hz" } },
+      5: { nome: "Webcam Full HD Lumo", emoji: "📷", categoria: "Periféricos", preco: "R$ 219,90",
+           descricao: "1080p a 30 fps com microfone embutido.", ficha: { Resolução: "1080p", FPS: "30", Microfone: "Sim" } },
+      6: { nome: "Caixa de Som Boom", emoji: "🔊", categoria: "Áudio", preco: "R$ 159,90",
+           descricao: "Caixa portátil à prova d'água com 12h de bateria.", ficha: { Potência: "20 W", Bateria: "12 horas", Proteção: "IPX7" } },
+      7: { nome: "Hub USB-C 7 em 1", emoji: "🔌", categoria: "Acessórios", preco: "R$ 129,90",
+           descricao: "HDMI 4K, 3 USB, leitor SD e carregamento PD.", ficha: { Portas: "7", HDMI: "4K 30 Hz", PD: "100 W" } },
+      8: { nome: "Cadeira Ergonômica Flex", emoji: "🪑", categoria: "Móveis", preco: "R$ 1.049,00",
+           descricao: "Encosto em tela, apoio lombar e braços 3D.", ficha: { Material: "Tela mesh", Carga: "120 kg", Ajustes: "Altura, braço, lombar" } },
+    };
+    const id = new URLSearchParams(location.search).get("id");
+    const produto = produtos[id];
+    if (produto) {
+      document.title = `Selenium Lab · ${produto.nome}`;
+      document.getElementById("foto-produto").textContent = produto.emoji;
+      document.getElementById("nome-produto").textContent = produto.nome;
+      document.getElementById("categoria-produto").textContent = produto.categoria;
+      document.getElementById("preco-produto").textContent = produto.preco;
+      document.getElementById("descricao-produto").textContent = produto.descricao;
+      const corpo = document.querySelector("#ficha-tecnica tbody");
+      Object.entries(produto.ficha).forEach(([chave, valor]) => {
+        corpo.insertAdjacentHTML("beforeend", `<tr><th>${chave}</th><td>${valor}</td></tr>`);
+      });
+    }
+  </script>
+</body>
+</html>

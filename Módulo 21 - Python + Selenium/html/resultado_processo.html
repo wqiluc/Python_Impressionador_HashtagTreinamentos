@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultado da Consulta</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="conteudo-estreito">
+    <span class="tag">⚖️ TJ Selenópolis · resultado</span>
+    <h1 class="titulo-pagina">Resultado da consulta</h1>
+    <p class="subtitulo" id="resumo-consulta"></p>
+
+    <section class="cartao" id="carregando">
+      <p><span class="spinner"></span> Consultando a base de dados do tribunal... isso pode levar alguns segundos.</p>
+    </section>
+
+    <section class="cartao oculto" id="resultado">
+      <h2 id="status-processo"></h2>
+      <table id="detalhes-processo"><tbody></tbody></table>
+      <div class="espaco"></div>
+      <button class="botao" id="botao-fechar" onclick="window.close()">Fechar janela</button>
+    </section>
+  </main>
+
+  <script src="dados.js"></script>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const numero = p.get("numero") || "";
+    document.getElementById("resumo-consulta").textContent =
+      `Processo ${numero} · ${p.get("nome")} · ${p.get("cidade")}/${p.get("uf")}`;
+
+    const h = hashTexto(numero);
+    const atraso = 1500 + (h % 2500);     // entre 1,5 s e 4 s, sempre o mesmo para o mesmo número
+    const situacoes = [null, "Em andamento", "Arquivado", "Aguardando julgamento", "Em fase de recurso"];
+    const situacao = situacoes[h % situacoes.length];
+
+    setTimeout(() => {
+      document.getElementById("carregando").classList.add("oculto");
+      const bloco = document.getElementById("resultado");
+      bloco.classList.remove("oculto");
+      const status = document.getElementById("status-processo");
+      const corpo = document.querySelector("#detalhes-processo tbody");
+      if (!situacao) {
+        status.textContent = "❌ Processo não encontrado";
+        status.dataset.status = "nao_encontrado";
+        corpo.innerHTML = `<tr><td>Verifique o número informado ou a cidade.</td></tr>`;
+        return;
+      }
+      status.textContent = "✅ Processo encontrado";
+      status.dataset.status = "encontrado";
+      const vara = `${(h % 12) + 1}ª Vara Cível de ${p.get("cidade")}`;
+      const dia = String((h % 27) + 1).padStart(2, "0"), mes = String((h % 11) + 1).padStart(2, "0");
+      corpo.innerHTML = `
+        <tr><th>Situação</th><td id="situacao">${situacao}</td></tr>
+        <tr><th>Vara</th><td id="vara">${vara}</td></tr>
+        <tr><th>Advogado(a)</th><td>${p.get("advogado")}</td></tr>
+        <tr><th>Última movimentação</th><td id="ultima-movimentacao">${dia}/${mes}/2025</td></tr>`;
+    }, atraso);
+  </script>
+</body>
+</html>

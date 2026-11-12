@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFS-e Selenópolis · Login</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    body { background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #10b981 140%); min-height: 100vh; }
+    .caixa-login { max-width: 420px; margin: 7vh auto 0; }
+    .cabecalho-nf { color: #fff; text-align: center; margin-bottom: 1.25rem; }
+    .cabecalho-nf h1 { font-size: 1.6rem; }
+    .cabecalho-nf p { opacity: .85; margin: 0; }
+    .dica { background: var(--primaria-clara); border-radius: 10px; padding: .75rem 1rem; font-size: .88rem; }
+  </style>
+</head>
+<body>
+  <div class="faixa-ficticia">🧪 Prefeitura e sistema FICTÍCIOS — feitos só para treinar automação.</div>
+  <div class="caixa-login">
+    <div class="cabecalho-nf">
+      <div style="font-size:2.6rem">🏛️</div>
+      <h1>Prefeitura de Selenópolis</h1>
+      <p>Sistema de Emissão de Nota Fiscal de Serviços (NFS-e)</p>
+    </div>
+    <form class="cartao" id="form-login" autocomplete="off">
+      <h2 style="font-size:1.2rem">Acesso do contribuinte</h2>
+      <div class="campo"><label for="usuario">Usuário</label><input type="text" id="usuario" name="usuario" placeholder="Seu usuário"></div>
+      <div class="campo"><label for="senha">Senha</label><input type="password" id="senha" name="senha" placeholder="Sua senha"></div>
+      <button type="submit" id="botao-entrar" class="botao botao-primario" style="width:100%;justify-content:center">Entrar</button>
+      <div id="erro-login" class="mensagem mensagem-erro oculto">Usuário ou senha inválidos.</div>
+      <div id="entrando" class="mensagem mensagem-info oculto"><span class="spinner"></span> Entrando...</div>
+      <div class="espaco"></div>
+      <div class="dica">🔑 <strong>Credenciais de teste:</strong> usuário <code>aluno</code> · senha <code>lab123</code></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("form-login").addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const usuario = document.getElementById("usuario").value.trim();
+      const senha = document.getElementById("senha").value;
+      document.getElementById("erro-login").classList.add("oculto");
+      if (usuario === "aluno" && senha === "lab123") {
+        document.getElementById("entrando").classList.remove("oculto");
+        sessionStorage.setItem("nf_usuario", usuario);
+        setTimeout(() => { location.href = "nf_emissao.html"; }, 800);
+      } else {
+        document.getElementById("erro-login").classList.remove("oculto");
+      }
+    });
+  </script>
+</body>
+</html>

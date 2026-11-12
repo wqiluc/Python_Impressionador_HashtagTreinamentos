@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Loja</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal">
+      <a href="index.html" class="link-menu">Início</a>
+      <a href="loja.html" class="link-menu ativo">Loja</a>
+      <a href="formulario.html" class="link-menu">Formulário</a>
+      <a href="nf_login.html" class="link-menu">Emissor de Notas</a>
+      <a href="consulta.html" class="link-menu">Consulta Processual</a>
+    </nav>
+  </header>
+  <div class="faixa-ficticia">🧪 Loja fictícia — preços e produtos inventados para treino.</div>
+
+  <main class="conteudo">
+    <h1 class="titulo-pagina" id="titulo-loja">Loja Lab</h1>
+    <p class="subtitulo">Periféricos, áudio e acessórios. <span id="carrinho">🛒 Carrinho: <strong id="carrinho-qtd">0</strong> item(ns)</span></p>
+
+    <div class="barra-filtros">
+      <label for="filtro-categoria" class="rotulo">Categoria</label>
+      <select id="filtro-categoria" name="categoria">
+        <option value="">Todas</option>
+        <option value="Áudio">Áudio</option>
+        <option value="Periféricos">Periféricos</option>
+        <option value="Monitores">Monitores</option>
+        <option value="Acessórios">Acessórios</option>
+        <option value="Móveis">Móveis</option>
+      </select>
+      <input type="search" id="filtro-texto" placeholder="Filtrar por nome..." style="width:220px">
+      <span id="contador-produtos" class="tag">8 produtos</span>
+    </div>
+
+    <section class="grade-produtos" id="lista-produtos">
+
+      <article class="produto" id="produto-1" data-id="1" data-categoria="Áudio" data-estoque="12">
+        <div class="foto" aria-hidden="true">🎧</div>
+        <span class="selo selo-promocao">Promoção</span>
+        <h3 class="nome-produto">Fone Bluetooth Pulse</h3>
+        <p class="categoria">Áudio</p>
+        <span class="codigo-interno" style="display:none">SKU-AUD-001</span>
+        <div class="precos"><span class="preco-antigo">R$ 249,90</span><span class="preco">R$ 189,90</span></div>
+        <span class="avaliacao" title="Nota 4.6 de 5">★★★★★ <small>4.6</small></span>
+        <a class="link-produto" href="produto.html?id=1">Ver detalhes</a>
+        <button class="botao botao-primario botao-carrinho" data-id="1">Adicionar ao carrinho</button>
+      </article>
+
+      <article class="produto" id="produto-2" data-id="2" data-categoria="Periféricos" data-estoque="5">
+        <div class="foto" aria-hidden="true">⌨️</div>
+        <h3 class="nome-produto">Teclado Mecânico Kraft</h3>
+        <p class="categoria">Periféricos</p>
+        <span class="codigo-interno" style="display:none">SKU-PER-002</span>
+        <div class="precos"><span class="preco">R$ 349,90</span></div>
+        <span class="avaliacao" title="Nota 4.8 de 5">★★★★★ <small>4.8</small></span>
+        <a class="link-produto" href="produto.html?id=2">Ver detalhes</a>
+        <button class="botao botao-primario botao-carrinho" data-id="2">Adicionar ao carrinho</button>
+      </article>
+
+      <article class="produto" id="produto-3" data-id="3" data-categoria="Periféricos" data-estoque="30">
+        <div class="foto" aria-hidden="true">🖱️</div>
+        <span class="selo selo-promocao">Promoção</span>
+        <h3 class="nome-produto">Mouse Sem Fio Glide</h3>
+        <p class="categoria">Periféricos</p>
+        <span class="codigo-interno" style="display:none">SKU-PER-003</span>
+        <div class="precos"><span class="preco-antigo">R$ 119,90</span><span class="preco">R$ 89,90</span></div>
+        <span class="avaliacao" title="Nota 4.3 de 5">★★★★☆ <small>4.3</small></span>
+        <a class="link-produto" href="produto.html?id=3">Ver detalhes</a>
+        <button class="botao botao-primario botao-carrinho" data-id="3">Adicionar ao carrinho</button>
+      </article>
+
+      <article class="produto" id="produto-4" data-id="4" data-categoria="Monitores" data-estoque="3">
+        <div class="foto" aria-hidden="true">🖥️</div>
+        <h3 class="nome-produto">Monitor 27" Vista</h3>
+        <p class="categoria">Monitores</p>
+        <span class="codigo-interno" style="display:none">SKU-MON-004</span>
+        <div class="precos"><span class="preco">R$ 1.299,00</span></div>
+        <span class="avaliacao" title="Nota 4.7 de 5">★★★★★ <small>4.7</small></span>
+        <a class="link-produto" href="produto.html?id=4">Ver detalhes</a>
+        <button class="botao botao-primario botao-carrinho" data-id="4">Adicionar ao carrinho</button>
+      </article>
+
+      <article class="produto" id="produto-5" data-id="5" data-categoria="Periféricos" data-estoque="0">
+        <div class="foto" aria-hidden="true">📷</div>
+        <span class="selo selo-esgotado">Esgotado</span>
+        <h3 class="nome-produto">Webcam Full HD Lumo</h3>
+        <p class="categoria">Periféricos</p>
+        <span class="codigo-interno" style="display:none">SKU-PER-005</span>
+        <div class="precos"><span class="preco">R$ 219,90</span></div>
+        <span class="avaliacao" title="Nota 4.1 de 5">★★★★☆ <small>4.1</small></span>
+        <a class="link-produto" href="produto.html?id=5">Ver detalhes</a>
+        <button class="botao botao-primario botao-carrinho" data-id="5" disabled>Indisponível</button>
+      </article>
+
+      <article class="produto" id="produto-6" data-id="6" data-categoria="Áudio" data-estoque="18">
+        <div class="foto" aria-hidden="true">🔊</div>
+        <span class="selo selo-promocao">Promoção</span>
+        <h3 class="nome-produto">Caixa de Som Boom</h3>
+        <p class="categoria">Áudio</p>
+        <span class="codigo-interno" style="display:none">SKU-AUD-006</span>
+        <div class="precos"><span class="preco-antigo">R$ 199,90</span><span class="preco">R$ 159,90</span></div>
+        <span class="avaliacao" title="Nota 4.4 de 5">★★★★☆ <small>4.4</small></span>
+        <a class="link-produto" href="produto.html?id=6">Ver detalhes</a>
+        <button class="botao botao-primario botao-carrinho" data-id="6">Adicionar ao carrinho</button>
+      </article>
+
+      <article class="produto" id="produto-7" data-id="7" data-categoria="Acessórios" data-estoque="22">
+        <div class="foto" aria-hidden="true">🔌</div>
+        <h3 class="nome-produto">Hub USB-C 7 em 1</h3>
+        <p class="categoria">Acessórios</p>
+        <span class="codigo-interno" style="display:none">SKU-ACE-007</span>
+        <div class="precos"><span class="preco">R$ 129,90</span></div>
+        <span class="avaliacao" title="Nota 4.5 de 5">★★★★★ <small>4.5</small></span>
+        <a class="link-produto" href="produto.html?id=7">Ver detalhes</a>
+        <button class="botao botao-primario botao-carrinho" data-id="7">Adicionar ao carrinho</button>
+      </article>
+
+      <article class="produto" id="produto-8" data-id="8" data-categoria="Móveis" data-estoque="2">
+        <div class="foto" aria-hidden="true">🪑</div>
+        <span class="selo selo-promocao">Promoção</span>
+        <h3 class="nome-produto">Cadeira Ergonômica Flex</h3>
+        <p class="categoria">Móveis</p>
+        <span class="codigo-interno" style="display:none">SKU-MOV-008</span>
+        <div class="precos"><span class="preco-antigo">R$ 1.299,00</span><span class="preco">R$ 1.049,00</span></div>
+        <span class="avaliacao" title="Nota 4.9 de 5">★★★★★ <small>4.9</small></span>
+        <a class="link-produto" href="produto.html?id=8">Ver detalhes</a>
+        <button class="botao botao-primario botao-carrinho" data-id="8">Adicionar ao carrinho</button>
+      </article>
+
+    </section>
+
+    <div class="espaco"></div>
+    <div class="grade-secoes">
+      <section class="cartao" id="secao-frete">
+        <h2>🚚 Tabela de frete</h2>
+        <table id="tabela-frete">
+          <thead>
+            <tr><th>Região</th><th>Prazo</th><th>Valor</th></tr>
+          </thead>
+          <tbody>
+            <tr class="linha-frete"><td class="regiao">Nordeste</td><td class="prazo">3 dias úteis</td><td class="valor-frete">R$ 19,90</td></tr>
+            <tr class="linha-frete"><td class="regiao">Sudeste</td><td class="prazo">2 dias úteis</td><td class="valor-frete">R$ 14,90</td></tr>
+            <tr class="linha-frete"><td class="regiao">Sul</td><td class="prazo">4 dias úteis</td><td class="valor-frete">R$ 22,90</td></tr>
+            <tr class="linha-frete"><td class="regiao">Centro-Oeste</td><td class="prazo">4 dias úteis</td><td class="valor-frete">R$ 24,90</td></tr>
+            <tr class="linha-frete"><td class="regiao">Norte</td><td class="prazo">6 dias úteis</td><td class="valor-frete">R$ 32,90</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cartao" id="secao-categorias">
+        <h2>🗂️ Departamentos</h2>
+        <ul id="menu-categorias">
+          <li class="departamento">Informática
+            <ul>
+              <li class="subdepartamento">Periféricos</li>
+              <li class="subdepartamento">Monitores</li>
+              <li class="subdepartamento">Acessórios</li>
+            </ul>
+          </li>
+          <li class="departamento">Som e Imagem
+            <ul>
+              <li class="subdepartamento">Áudio</li>
+              <li class="subdepartamento">Câmeras</li>
+            </ul>
+          </li>
+          <li class="departamento">Escritório
+            <ul>
+              <li class="subdepartamento">Móveis</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">Loja Lab · todos os produtos são fictícios</footer>
+
+  <script>
+    // carrinho
+    let itensCarrinho = 0;
+    document.querySelectorAll(".botao-carrinho").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        itensCarrinho++;
+        document.getElementById("carrinho-qtd").textContent = itensCarrinho;
+        botao.textContent = "✔ Adicionado";
+      });
+    });
+
+    // filtros
+    function aplicarFiltros() {
+      const categoria = document.getElementById("filtro-categoria").value;
+      const texto = document.getElementById("filtro-texto").value.trim().toLowerCase();
+      let visiveis = 0;
+      document.querySelectorAll(".produto").forEach((produto) => {
+        const nome = produto.querySelector(".nome-produto").textContent.toLowerCase();
+        const mostra = (!categoria || produto.dataset.categoria === categoria) && (!texto || nome.includes(texto));
+        produto.classList.toggle("oculto", !mostra);
+        if (mostra) visiveis++;
+      });
+      document.getElementById("contador-produtos").textContent = `${visiveis} produto${visiveis === 1 ? "" : "s"}`;
+    }
+    document.getElementById("filtro-categoria").addEventListener("change", aplicarFiltros);
+    document.getElementById("filtro-texto").addEventListener("input", aplicarFiltros);
+  </script>
+</body>
+</html>

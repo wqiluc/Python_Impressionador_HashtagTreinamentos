@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Formulário de Inscrição</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal">
+      <a href="index.html" class="link-menu">Início</a>
+      <a href="loja.html" class="link-menu">Loja</a>
+      <a href="formulario.html" class="link-menu ativo">Formulário</a>
+      <a href="nf_login.html" class="link-menu">Emissor de Notas</a>
+      <a href="consulta.html" class="link-menu">Consulta Processual</a>
+    </nav>
+  </header>
+  <div class="faixa-ficticia">🧪 Formulário de treino — nada é enviado para lugar nenhum, o resultado aparece no fim da página.</div>
+
+  <main class="conteudo-estreito">
+    <h1 class="titulo-pagina" id="titulo-formulario">Inscrição na Turma de Automação</h1>
+    <p class="subtitulo">Cada bloco exercita um tipo de campo diferente. A etiqueta mostra em qual aula ele é usado.</p>
+
+    <form id="form-cadastro" novalidate>
+
+      <!-- ================= AULA 163 ================= -->
+      <fieldset id="dados-pessoais">
+        <legend>1. Dados pessoais <span class="tag">Aula 163</span></legend>
+        <div class="grade-2">
+          <div class="campo"><label for="nome">Nome</label><input type="text" id="nome" name="nome" placeholder="Seu nome"></div>
+          <div class="campo"><label for="sobrenome">Sobrenome</label><input type="text" id="sobrenome" name="sobrenome" placeholder="Seu sobrenome"></div>
+        </div>
+        <div class="grade-2">
+          <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="voce@exemplo.com"></div>
+          <div class="campo"><label for="senha">Senha</label><input type="password" id="senha" name="senha" placeholder="••••••"></div>
+        </div>
+        <div class="campo">
+          <span class="rotulo">Nível de experiência com Python</span>
+          <div class="opcoes" id="grupo-nivel">
+            <label><input type="radio" name="nivel" id="nivel-iniciante" value="iniciante"> Iniciante</label>
+            <label><input type="radio" name="nivel" id="nivel-intermediario" value="intermediario"> Intermediário</label>
+            <label><input type="radio" name="nivel" id="nivel-avancado" value="avancado"> Avançado</label>
+          </div>
+        </div>
+        <div class="campo">
+          <span class="rotulo">Áreas de interesse</span>
+          <div class="opcoes" id="grupo-interesses">
+            <label><input type="checkbox" name="interesses" id="interesse-automacao" value="automacao" checked> Automação</label>
+            <label><input type="checkbox" name="interesses" id="interesse-dados" value="dados"> Análise de dados</label>
+            <label><input type="checkbox" name="interesses" id="interesse-web" value="web"> Desenvolvimento web</label>
+            <label><input type="checkbox" name="interesses" id="interesse-ia" value="ia"> Inteligência artificial</label>
+          </div>
+          <small>"Automação" já vem marcado — clicar nele de novo DESMARCA.</small>
+        </div>
+      </fieldset>
+
+      <!-- ================= AULA 164 ================= -->
+      <fieldset id="campos-personalizados">
+        <legend>2. Textos personalizados e datas <span class="tag">Aula 164</span></legend>
+        <div class="grade-2">
+          <div class="campo"><label for="telefone">Celular</label><input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" maxlength="15"><small>A máscara é aplicada enquanto você digita.</small></div>
+          <div class="campo"><label for="cpf">CPF</label><input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14"><small>Use um CPF inventado.</small></div>
+        </div>
+        <div class="grade-2">
+          <div class="campo"><label for="data-nascimento">Data de nascimento</label><input type="date" id="data-nascimento" name="data_nascimento"><small id="idade-calculada">Idade: —</small></div>
+          <div class="campo"><label for="horario">Melhor horário para contato</label><input type="time" id="horario" name="horario"></div>
+        </div>
+        <div class="campo"><label for="entrevista">Data e hora da entrevista</label><input type="datetime-local" id="entrevista" name="entrevista"></div>
+        <div class="campo">
+          <label for="bio">Mini bio <small>(editor de texto rico — é uma &lt;div&gt;, não um &lt;input&gt;)</small></label>
+          <div id="bio" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Conte um pouco sobre você..."></div>
+        </div>
+      </fieldset>
+
+      <!-- ================= AULA 165 ================= -->
+      <fieldset id="varias-informacoes">
+        <legend>3. Vários valores e arquivos <span class="tag">Aula 165</span></legend>
+        <div class="campo"><label for="observacoes">Observações</label><textarea id="observacoes" name="observacoes" placeholder="Pode escrever várias linhas..."></textarea></div>
+        <div class="campo">
+          <label for="linguagens">Linguagens que você já usou <small>(segure Ctrl/Cmd para marcar várias)</small></label>
+          <select id="linguagens" name="linguagens" multiple size="6">
+            <option value="python">Python</option>
+            <option value="sql">SQL</option>
+            <option value="javascript">JavaScript</option>
+            <option value="java">Java</option>
+            <option value="csharp">C#</option>
+            <option value="go">Go</option>
+          </select>
+        </div>
+        <div class="grade-2">
+          <div class="campo"><label for="curriculo">Currículo (PDF)</label><input type="file" id="curriculo" name="curriculo" accept=".pdf"></div>
+          <div class="campo"><label for="anexos">Outros anexos (vários)</label><input type="file" id="anexos" name="anexos" multiple></div>
+        </div>
+        <ul id="lista-arquivos" class="texto-suave"></ul>
+      </fieldset>
+
+      <!-- ================= AULA 166 ================= -->
+      <fieldset id="outros-campos">
+        <legend>4. Outros tipos de campo <span class="tag">Aula 166</span></legend>
+        <div class="grade-3">
+          <div class="campo"><label for="cor-favorita">Cor favorita</label><input type="color" id="cor-favorita" name="cor_favorita" value="#4f46e5" style="height:44px;width:100%"></div>
+          <div class="campo"><label for="anos-experiencia">Anos de experiência</label><input type="number" id="anos-experiencia" name="anos_experiencia" min="0" max="50" step="1" value="0"></div>
+          <div class="campo"><label for="mes-inicio">Mês de início</label><input type="month" id="mes-inicio" name="mes_inicio"></div>
+        </div>
+        <div class="campo"><label for="portfolio">Portfólio / GitHub</label><input type="url" id="portfolio" name="portfolio" placeholder="https://github.com/seu-usuario"></div>
+        <div class="campo">
+          <span class="rotulo">Receber novidades por e-mail</span>
+          <div class="linha">
+            <label class="switch" id="switch-novidades" for="receber-novidades">
+              <input type="checkbox" id="receber-novidades" name="receber_novidades" class="switch-input">
+              <span class="switch-slider"></span>
+            </label>
+            <span id="texto-novidades" class="texto-suave">Desligado</span>
+          </div>
+          <small>Esse "interruptor" é um checkbox escondido — o que aparece é um &lt;span&gt; estilizado.</small>
+        </div>
+        <div class="campo">
+          <span class="rotulo">Quanto você está animado(a) com o curso?</span>
+          <div class="linha">
+            <div class="estrelas" id="avaliacao-estrelas">
+              <span class="estrela" data-valor="1">★</span><span class="estrela" data-valor="2">★</span><span class="estrela" data-valor="3">★</span><span class="estrela" data-valor="4">★</span><span class="estrela" data-valor="5">★</span>
+            </div>
+            <span id="texto-nota" class="texto-suave">Sem nota</span>
+          </div>
+          <input type="hidden" id="nota-curso" name="nota_curso" value="">
+        </div>
+      </fieldset>
+
+      <!-- ================= AULA 167 ================= -->
+      <fieldset id="campos-arrastar">
+        <legend>5. Campos de arrastar <span class="tag">Aula 167</span></legend>
+        <div class="campo">
+          <label for="satisfacao">Nível de conforto com programação: <span class="valor-range" id="valor-satisfacao">5</span>/10</label>
+          <input type="range" id="satisfacao" name="satisfacao" min="0" max="10" step="1" value="5">
+        </div>
+        <div class="campo">
+          <label for="orcamento">Orçamento mensal para estudos: <span class="valor-range" id="valor-orcamento">R$ 500</span></label>
+          <input type="range" id="orcamento" name="orcamento" min="0" max="5000" step="100" value="500">
+        </div>
+      </fieldset>
+
+      <!-- ================= AULA 168 ================= -->
+      <fieldset id="lista-valores">
+        <legend>6. Campos com lista de valores <span class="tag">Aula 168</span></legend>
+        <div class="campo">
+          <label for="cidade">Cidade onde mora <small>(datalist: sugere, mas aceita qualquer texto)</small></label>
+          <input type="text" id="cidade" name="cidade" list="lista-cidades" placeholder="Comece a digitar...">
+          <datalist id="lista-cidades">
+            <option value="Recife"><option value="São Paulo"><option value="Rio de Janeiro"><option value="Belo Horizonte">
+            <option value="Salvador"><option value="Porto Alegre"><option value="Curitiba"><option value="Fortaleza">
+          </datalist>
+        </div>
+        <div class="campo">
+          <label for="busca-curso">Curso de interesse <small>(autocomplete: as sugestões aparecem depois de digitar)</small></label>
+          <input type="text" id="busca-curso" name="busca_curso" placeholder="Digite pelo menos 2 letras..." autocomplete="off">
+          <ul id="sugestoes-curso" class="sugestoes"></ul>
+          <small id="curso-escolhido">Nenhum curso escolhido</small>
+        </div>
+      </fieldset>
+
+      <!-- ================= AULA 169 ================= -->
+      <fieldset id="selecao">
+        <legend>7. Caixas de seleção (select) <span class="tag">Aula 169</span></legend>
+        <div class="grade-2">
+          <div class="campo">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado"><option value="">Selecione...</option></select>
+          </div>
+          <div class="campo">
+            <label for="cidade-estado">Cidade <small>(depende do estado)</small></label>
+            <select id="cidade-estado" name="cidade_estado" disabled><option value="">Escolha um estado primeiro</option></select>
+          </div>
+        </div>
+        <div class="grade-2">
+          <div class="campo">
+            <label for="turno">Turno</label>
+            <select id="turno" name="turno">
+              <option value="">Selecione...</option>
+              <option value="manha">Manhã</option>
+              <option value="tarde">Tarde</option>
+              <option value="noite">Noite</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="trilha">Trilha</label>
+            <select id="trilha" name="trilha">
+              <optgroup label="Dados">
+                <option value="analise">Análise de Dados</option>
+                <option value="ciencia">Ciência de Dados</option>
+              </optgroup>
+              <optgroup label="Automação">
+                <option value="selenium" selected>Automação Web (Selenium)</option>
+                <option value="pyautogui">Automação de Desktop (PyAutoGUI)</option>
+              </optgroup>
+              <optgroup label="Web">
+                <option value="django">Django</option>
+                <option value="flask">Flask</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ================= ENVIO ================= -->
+      <section class="cartao" id="secao-envio">
+        <label class="linha" style="font-weight:600"><input type="checkbox" id="aceito-termos" name="aceito_termos"> Li e aceito os termos de uso (fictícios)</label>
+        <div class="espaco"></div>
+        <div class="linha">
+          <button type="submit" id="botao-enviar" class="botao botao-primario" disabled>Enviar inscrição</button>
+          <button type="reset" id="botao-limpar" class="botao">Limpar</button>
+        </div>
+        <div id="mensagem" class="mensagem oculto"></div>
+        <pre id="resultado-json" class="resultado-json oculto"></pre>
+      </section>
+    </form>
+  </main>
+
+  <footer class="rodape">Selenium Lab · formulário de treino</footer>
+
+  <script src="dados.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // ---------- máscaras (aula 164) ----------
+    function soDigitos(texto) { return texto.replace(/\D/g, ""); }
+    $("telefone").addEventListener("input", (e) => {
+      const d = soDigitos(e.target.value).slice(0, 11);
+      let f = d;
+      if (d.length > 2) f = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      if (d.length > 7) f = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+      e.target.value = f;
+    });
+    $("cpf").addEventListener("input", (e) => {
+      const d = soDigitos(e.target.value).slice(0, 11);
+      let f = d;
+      if (d.length > 3) f = `${d.slice(0, 3)}.${d.slice(3)}`;
+      if (d.length > 6) f = `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+      if (d.length > 9) f = `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+      e.target.value = f;
+    });
+    $("data-nascimento").addEventListener("input", (e) => {
+      if (!e.target.value) { $("idade-calculada").textContent = "Idade: —"; return; }
+      const nasc = new Date(e.target.value + "T00:00");
+      const hoje = new Date();
+      let idade = hoje.getFullYear() - nasc.getFullYear();
+      if (hoje < new Date(hoje.getFullYear(), nasc.getMonth(), nasc.getDate())) idade--;
+      $("idade-calculada").textContent = `Idade: ${idade} anos`;
+    });
+
+    // ---------- arquivos (aula 165) ----------
+    function listarArquivos() {
+      const nomes = [...$("curriculo").files, ...$("anexos").files].map((a) => `📎 ${a.name} (${(a.size / 1024).toFixed(1)} KB)`);
+      $("lista-arquivos").innerHTML = nomes.map((n) => `<li class="arquivo-escolhido">${n}</li>`).join("");
+    }
+    $("curriculo").addEventListener("change", listarArquivos);
+    $("anexos").addEventListener("change", listarArquivos);
+
+    // ---------- switch e estrelas (aula 166) ----------
+    $("receber-novidades").addEventListener("change", (e) => {
+      $("texto-novidades").textContent = e.target.checked ? "Ligado ✅" : "Desligado";
+    });
+    document.querySelectorAll(".estrela").forEach((estrela) => {
+      estrela.addEventListener("click", () => {
+        const valor = Number(estrela.dataset.valor);
+        document.querySelectorAll(".estrela").forEach((e) => e.classList.toggle("ativa", Number(e.dataset.valor) <= valor));
+        $("nota-curso").value = valor;
+        $("texto-nota").textContent = `Você deu ${valor} estrela${valor > 1 ? "s" : ""}`;
+      });
+    });
+
+    // ---------- ranges (aula 167) ----------
+    $("satisfacao").addEventListener("input", (e) => { $("valor-satisfacao").textContent = e.target.value; });
+    $("orcamento").addEventListener("input", (e) => {
+      $("valor-orcamento").textContent = "R$ " + Number(e.target.value).toLocaleString("pt-BR");
+    });
+
+    // ---------- autocomplete (aula 168) ----------
+    const CURSOS = ["Python do Zero ao Avançado", "Análise de Dados com Pandas", "Automação Web com Selenium",
+                    "Automação de Planilhas com OpenPyXL", "SQL para Análise de Dados", "Power BI do Zero",
+                    "Machine Learning Essencial", "APIs com FastAPI"];
+    let temporizador = null;
+    $("busca-curso").addEventListener("input", (e) => {
+      clearTimeout(temporizador);
+      $("sugestoes-curso").innerHTML = "";
+      const termo = e.target.value.trim().toLowerCase();
+      if (termo.length < 2) return;
+      temporizador = setTimeout(() => {   // simula a busca no servidor
+        const achados = CURSOS.filter((c) => c.toLowerCase().includes(termo));
+        $("sugestoes-curso").innerHTML = achados.map((c) => `<li class="sugestao">${c}</li>`).join("");
+        document.querySelectorAll(".sugestao").forEach((li) => li.addEventListener("click", () => {
+          $("busca-curso").value = li.textContent;
+          $("curso-escolhido").textContent = `Curso escolhido: ${li.textContent}`;
+          $("sugestoes-curso").innerHTML = "";
+        }));
+      }, 400);
+    });
+
+    // ---------- selects (aula 169) ----------
+    Object.entries(ESTADOS).forEach(([sigla, info]) => {
+      $("estado").insertAdjacentHTML("beforeend", `<option value="${sigla}">${info.nome}</option>`);
+    });
+    $("estado").addEventListener("change", (e) => {
+      const seletorCidade = $("cidade-estado");
+      seletorCidade.disabled = true;
+      seletorCidade.innerHTML = `<option value="">Carregando cidades...</option>`;
+      const sigla = e.target.value;
+      if (!sigla) { seletorCidade.innerHTML = `<option value="">Escolha um estado primeiro</option>`; return; }
+      setTimeout(() => {   // simula uma consulta ao servidor
+        seletorCidade.innerHTML = `<option value="">Selecione a cidade...</option>` +
+          ESTADOS[sigla].cidades.map((c) => `<option value="${c}">${c}</option>`).join("");
+        seletorCidade.disabled = false;
+      }, 700);
+    });
+
+    // ---------- termos + envio ----------
+    $("aceito-termos").addEventListener("change", (e) => { $("botao-enviar").disabled = !e.target.checked; });
+
+    function selecionados(nome) {
+      return [...document.querySelectorAll(`input[name="${nome}"]:checked`)].map((i) => i.value);
+    }
+
+    $("form-cadastro").addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const dados = {
+        nome: $("nome").value, sobrenome: $("sobrenome").value, email: $("email").value,
+        senha: $("senha").value ? "•".repeat($("senha").value.length) : "",
+        nivel: selecionados("nivel")[0] || null,
+        interesses: selecionados("interesses"),
+        telefone: $("telefone").value, cpf: $("cpf").value,
+        data_nascimento: $("data-nascimento").value, idade: $("idade-calculada").textContent.replace("Idade: ", ""),
+        horario: $("horario").value, entrevista: $("entrevista").value, bio: $("bio").innerText.trim(),
+        observacoes: $("observacoes").value,
+        linguagens: [...$("linguagens").selectedOptions].map((o) => o.text),
+        curriculo: $("curriculo").files[0]?.name || null,
+        anexos: [...$("anexos").files].map((a) => a.name),
+        cor_favorita: $("cor-favorita").value, anos_experiencia: $("anos-experiencia").value,
+        mes_inicio: $("mes-inicio").value, portfolio: $("portfolio").value,
+        receber_novidades: $("receber-novidades").checked, nota_curso: $("nota-curso").value || null,
+        satisfacao: $("satisfacao").value, orcamento: $("orcamento").value,
+        cidade: $("cidade").value, curso: $("busca-curso").value,
+        estado: $("estado").value, cidade_estado: $("cidade-estado").value,
+        turno: $("turno").selectedOptions[0]?.text || "", trilha: $("trilha").selectedOptions[0]?.text || "",
+      };
+      $("mensagem").className = "mensagem mensagem-sucesso";
+      $("mensagem").textContent = `✅ Inscrição de ${dados.nome || "(sem nome)"} enviada com sucesso!`;
+      $("resultado-json").classList.remove("oculto");
+      $("resultado-json").textContent = JSON.stringify(dados, null, 2);
+    });
+
+    $("form-cadastro").addEventListener("reset", () => {
+      setTimeout(() => {
+        $("botao-enviar").disabled = true;
+        $("mensagem").className = "mensagem oculto";
+        $("resultado-json").className = "resultado-json oculto";
+        $("bio").innerHTML = "";
+        $("lista-arquivos").innerHTML = "";
+        $("valor-satisfacao").textContent = "5";
+        $("valor-orcamento").textContent = "R$ 500";
+        $("texto-novidades").textContent = "Desligado";
+        $("texto-nota").textContent = "Sem nota";
+        document.querySelectorAll(".estrela").forEach((e) => e.classList.remove("ativa"));
+        $("idade-calculada").textContent = "Idade: —";
+        $("curso-escolhido").textContent = "Nenhum curso escolhido";
+      });
+    });
+  </script>
+</body>
+</html>

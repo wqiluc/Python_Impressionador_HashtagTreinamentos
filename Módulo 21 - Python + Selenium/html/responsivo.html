@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Painel de Vendas</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .kpi .rotulo-kpi { color: var(--suave); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi .valor-kpi { font-size: 1.7rem; font-weight: 800; }
+    .kpi .variacao { font-size: .85rem; font-weight: 700; }
+    .sobe { color: var(--sucesso); } .desce { color: var(--perigo); }
+    .grafico { display: flex; align-items: flex-end; gap: .6rem; height: 220px; padding-top: 1rem; }
+    .grafico .coluna { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .3rem; height: 100%; justify-content: flex-end; }
+    .grafico .barra-vertical { width: 100%; background: linear-gradient(180deg, #818cf8, var(--primaria)); border-radius: 8px 8px 0 0; }
+    .grafico small { color: var(--suave); }
+    .duas-colunas { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+    #tamanho-janela { position: fixed; right: 14px; bottom: 14px; z-index: 90; background: #111827; color: #fff; padding: .45rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 700; box-shadow: var(--sombra); }
+    #aviso-mobile { display: none; }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .duas-colunas { grid-template-columns: 1fr; } }
+    .cartao { overflow-x: auto; }
+    @media (max-width: 600px) {
+      .kpis { grid-template-columns: 1fr; }
+      #tabela-pedidos th:nth-child(3), #tabela-pedidos td:nth-child(3),
+      #tabela-pedidos th:nth-child(5), #tabela-pedidos td:nth-child(5) { display: none; }
+      #aviso-mobile { display: block; }
+      .grafico small { font-size: .65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal"><a href="index.html" class="link-menu">Início</a><a href="responsivo.html" class="link-menu ativo">Painel</a></nav>
+  </header>
+
+  <main class="conteudo">
+    <div id="aviso-mobile" class="mensagem mensagem-info">📱 Você está vendo a versão para celular.</div>
+    <h1 class="titulo-pagina" id="titulo-painel">Painel de Vendas · 2025</h1>
+    <p class="subtitulo">Dados fictícios. A página muda de layout conforme a largura da janela.</p>
+
+    <section class="kpis" id="indicadores">
+      <div class="cartao kpi" id="kpi-faturamento"><div class="rotulo-kpi">Faturamento</div><div class="valor-kpi">R$ 4,82 mi</div><div class="variacao sobe">▲ 12,4% vs 2024</div></div>
+      <div class="cartao kpi" id="kpi-pedidos"><div class="rotulo-kpi">Pedidos</div><div class="valor-kpi">32.140</div><div class="variacao sobe">▲ 8,1%</div></div>
+      <div class="cartao kpi" id="kpi-ticket"><div class="rotulo-kpi">Ticket médio</div><div class="valor-kpi">R$ 150</div><div class="variacao desce">▼ 2,3%</div></div>
+      <div class="cartao kpi" id="kpi-nps"><div class="rotulo-kpi">NPS</div><div class="valor-kpi">71</div><div class="variacao sobe">▲ 5 pts</div></div>
+    </section>
+
+    <div class="espaco"></div>
+    <div class="duas-colunas">
+      <section class="cartao" id="grafico-mensal">
+        <h2>📊 Faturamento mensal (R$ mil)</h2>
+        <div class="grafico" id="barras"></div>
+      </section>
+      <section class="cartao" id="ranking-regioes">
+        <h2>🏆 Ranking por região</h2>
+        <table><thead><tr><th>Região</th><th>Vendas</th></tr></thead><tbody>
+          <tr><td>Sudeste</td><td>R$ 2,10 mi</td></tr><tr><td>Nordeste</td><td>R$ 1,04 mi</td></tr>
+          <tr><td>Sul</td><td>R$ 0,88 mi</td></tr><tr><td>Centro-Oeste</td><td>R$ 0,51 mi</td></tr><tr><td>Norte</td><td>R$ 0,29 mi</td></tr>
+        </tbody></table>
+      </section>
+    </div>
+
+    <div class="espaco"></div>
+    <section class="cartao" id="ultimos-pedidos">
+      <h2>🧾 Últimos pedidos</h2>
+      <table id="tabela-pedidos"><thead><tr><th>#</th><th>Cliente</th><th>Cidade</th><th>Valor</th><th>Status</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <div class="espaco"></div>
+    <section class="cartao" id="rodape-painel">
+      <h2>📌 Fim do painel</h2>
+      <p class="texto-suave">Se você está vendo isto num print, o print pegou a página <strong>inteira</strong>, não só a parte visível.</p>
+    </section>
+  </main>
+
+  <div id="tamanho-janela">— × — px</div>
+
+  <script>
+    const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+    const valores = [310, 342, 365, 351, 388, 402, 395, 420, 437, 455, 468, 510];
+    const maximo = Math.max(...valores);
+    document.getElementById("barras").innerHTML = meses.map((m, i) =>
+      `<div class="coluna"><small>${valores[i]}</small><div class="barra-vertical" style="height:${(valores[i] / maximo) * 80}%"></div><small>${m}</small></div>`).join("");
+
+    const clientes = ["Padaria Pão Dourado", "Oficina Motor Forte", "Clínica Bem Viver", "Mercadinho da Praça", "Studio Foco", "Escola Saber Mais",
+                      "Pet Shop Patinhas", "Ótica Visão Clara", "Academia Ritmo", "Livraria Página 1", "Café Grão Nobre", "Farmácia Vida"];
+    const cidades = ["Recife", "São Paulo", "Curitiba", "Salvador", "Porto Alegre", "Belo Horizonte"];
+    const status = ["Entregue", "Em trânsito", "Faturado", "Entregue"];
+    document.querySelector("#tabela-pedidos tbody").innerHTML = clientes.map((c, i) =>
+      `<tr><td>${10240 + i}</td><td>${c}</td><td>${cidades[i % cidades.length]}</td><td>R$ ${(380 + i * 137).toLocaleString("pt-BR")},00</td><td>${status[i % status.length]}</td></tr>`).join("");
+
+    function atualizarTamanho() {
+      document.getElementById("tamanho-janela").textContent = `${window.innerWidth} × ${window.innerHeight} px`;
+    }
+    window.addEventListener("resize", atualizarTamanho);
+    atualizarTamanho();
+  </script>
+</body>
+</html>

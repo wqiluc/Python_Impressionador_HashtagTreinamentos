@@ -1,0 +1,44 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 692 >>
+stream
+0.31 0.27 0.9 rg 40 742 515 70 re f
+0.8 w 0.31 0.27 0.9 RG 40 742 515 70 re S
+BT 1 1 1 rg /F2 18 Tf 56 770 Td (Curr\355culo \227 Aluno Lab) Tj ET
+BT 0.12 0.16 0.22 rg /F1 11 Tf 56 700 Td (Objetivo: atuar com automa\347\343o de processos em Python.) Tj ET
+BT 0.12 0.16 0.22 rg /F1 11 Tf 56 682 Td (Experi\352ncia: 2 anos com an\341lise de dados \(pandas, SQL\).) Tj ET
+BT 0.12 0.16 0.22 rg /F1 11 Tf 56 664 Td (Forma\347\343o: Python Impressionador \(em andamento\).) Tj ET
+BT 0.12 0.16 0.22 rg /F1 11 Tf 56 646 Td (Habilidades: Selenium, pandas, openpyxl, SQL, Git.) Tj ET
+BT 0.42 0.45 0.5 rg /F1 8 Tf 56 80 Td (Arquivo FICT\315CIO criado para o exerc\355cio de upload do M\363dulo 21.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1199
+%%EOF

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Site de treino para automação com Python + Selenium">
+  <title>Selenium Lab · Início</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img id="logo" src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal">
+      <a href="index.html" class="link-menu ativo">Início</a>
+      <a href="loja.html" class="link-menu">Loja</a>
+      <a href="formulario.html" class="link-menu">Formulário</a>
+      <a href="nf_login.html" class="link-menu">Emissor de Notas</a>
+      <a href="consulta.html" class="link-menu">Consulta Processual</a>
+    </nav>
+  </header>
+  <div class="faixa-ficticia">🧪 Site fictício, feito só para treinar automação — nenhum dado aqui é real.</div>
+
+  <main class="conteudo">
+    <section class="hero">
+      <span class="tag">Módulo 21 · Python + Selenium</span>
+      <h1 id="titulo-principal">Bem-vindo ao Selenium Lab</h1>
+      <p class="subtitulo">Um site de treino feito para ser automatizado. Cada página abaixo exercita uma habilidade do módulo.</p>
+      <form id="form-busca" class="busca" role="search">
+        <input type="search" id="campo-busca" name="q" class="campo-texto" placeholder="Buscar páginas... ex.: alerta, iframe, loja">
+        <button type="submit" id="botao-buscar" class="botao botao-primario">Buscar</button>
+      </form>
+      <p id="resultado-busca" class="texto-suave"></p>
+    </section>
+
+    <section class="grade-paginas" id="lista-paginas">
+      <a class="card-pagina" href="loja.html" data-aulas="157-162">
+        <span class="emoji">🛒</span><h2 class="card-titulo">Loja</h2>
+        <p class="card-descricao">Catálogo de produtos para praticar seleção, atributos, textos e a árvore HTML.</p>
+        <span class="tag">Aulas 157–162</span>
+      </a>
+      <a class="card-pagina" href="formulario.html" data-aulas="163-169">
+        <span class="emoji">📝</span><h2 class="card-titulo">Formulário completo</h2>
+        <p class="card-descricao">Todos os tipos de campo: texto, datas, arquivos, arrastar, listas e selects.</p>
+        <span class="tag">Aulas 163–169</span>
+      </a>
+      <a class="card-pagina" href="nf_login.html" data-aulas="170-172">
+        <span class="emoji">🧾</span><h2 class="card-titulo">Emissor de Notas Fiscais</h2>
+        <p class="card-descricao">Login + emissão de NFS-e fictícia em PDF, alimentada por uma planilha.</p>
+        <span class="tag">Aulas 170–172</span>
+      </a>
+      <a class="card-pagina" href="acoes.html" data-aulas="173">
+        <span class="emoji">🖱️</span><h2 class="card-titulo">Ações do mouse e teclado</h2>
+        <p class="card-descricao">Menus de hover, dropdown especial, duplo clique, botão direito e arrastar.</p>
+        <span class="tag">Aula 173</span>
+      </a>
+      <a class="card-pagina" href="alertas.html" data-aulas="174">
+        <span class="emoji">🚨</span><h2 class="card-titulo">Alertas</h2>
+        <p class="card-descricao">alert, confirm e prompt do JavaScript — e um modal que não é alerta.</p>
+        <span class="tag">Aula 174</span>
+      </a>
+      <a class="card-pagina" href="janelas.html" data-aulas="175">
+        <span class="emoji">🪟</span><h2 class="card-titulo">Abas e janelas</h2>
+        <p class="card-descricao">Links que abrem nova aba, pop-ups e várias janelas ao mesmo tempo.</p>
+        <span class="tag">Aula 175</span>
+      </a>
+      <a class="card-pagina" href="espera.html" data-aulas="176">
+        <span class="emoji">⏳</span><h2 class="card-titulo">Esperas</h2>
+        <p class="card-descricao">Conteúdo que demora a carregar, botões que liberam depois e telas de carregamento.</p>
+        <span class="tag">Aula 176</span>
+      </a>
+      <a class="card-pagina" href="consulta.html" data-aulas="177-178">
+        <span class="emoji">⚖️</span><h2 class="card-titulo">Consulta processual</h2>
+        <p class="card-descricao">Menu de hover + alerta + nova janela + espera: tudo junto num exercício.</p>
+        <span class="tag">Aulas 177–178</span>
+      </a>
+      <a class="card-pagina" href="responsivo.html" data-aulas="179-180">
+        <span class="emoji">📊</span><h2 class="card-titulo">Painel responsivo</h2>
+        <p class="card-descricao">Dashboard longo que muda de layout com o tamanho da janela — ideal para prints.</p>
+        <span class="tag">Aulas 179–180</span>
+      </a>
+      <a class="card-pagina" href="login.html" data-aulas="181">
+        <span class="emoji">🍪</span><h2 class="card-titulo">Login com cookies</h2>
+        <p class="card-descricao">Área restrita que lembra quem você é através de um cookie de sessão.</p>
+        <span class="tag">Aula 181</span>
+      </a>
+      <a class="card-pagina" href="versao_antiga.html" data-aulas="182">
+        <span class="emoji">🔄</span><h2 class="card-titulo">Site que mudou</h2>
+        <p class="card-descricao">A mesma tela antes e depois de um redesign — o que acontece com seu XPath?</p>
+        <span class="tag">Aula 182</span>
+      </a>
+      <a class="card-pagina" href="chat.html" data-aulas="183">
+        <span class="emoji">💬</span><h2 class="card-titulo">ChatLab</h2>
+        <p class="card-descricao">Um mensageiro de mentira para treinar o envio automático de mensagens.</p>
+        <span class="tag">Aula 183</span>
+      </a>
+      <a class="card-pagina" href="scroll.html" data-aulas="184">
+        <span class="emoji">📜</span><h2 class="card-titulo">Feed infinito</h2>
+        <p class="card-descricao">Página que carrega mais posts ao rolar — JavaScript pelo Selenium.</p>
+        <span class="tag">Aula 184</span>
+      </a>
+      <a class="card-pagina" href="iframes.html" data-aulas="185">
+        <span class="emoji">🖼️</span><h2 class="card-titulo">iFrames</h2>
+        <p class="card-descricao">Páginas dentro de páginas, inclusive um iframe dentro de outro.</p>
+        <span class="tag">Aula 185</span>
+      </a>
+    </section>
+
+    <section class="cartao" style="margin-top:2rem" id="links-uteis">
+      <h2>🔗 Links úteis</h2>
+      <ul>
+        <li><a href="https://www.selenium.dev/documentation/" id="link-documentacao" target="_blank" rel="noopener">Documentação oficial do Selenium</a></li>
+        <li><a href="https://www.selenium.dev/documentation/webdriver/elements/locators/" target="_blank" rel="noopener">Guia de localizadores (locators)</a></li>
+        <li><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" target="_blank" rel="noopener">Referência de HTML na MDN</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p id="texto-rodape">Selenium Lab · site de treino do Módulo 21 · Python Impressionador</p>
+  </footer>
+
+  <script>
+    const formBusca = document.getElementById("form-busca");
+    formBusca.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const termo = document.getElementById("campo-busca").value.trim().toLowerCase();
+      const cards = document.querySelectorAll(".card-pagina");
+      let encontrados = 0;
+      cards.forEach((card) => {
+        const bate = !termo || card.textContent.toLowerCase().includes(termo);
+        card.classList.toggle("oculto", !bate);
+        if (bate) encontrados++;
+      });
+      document.getElementById("resultado-busca").textContent =
+        termo ? `${encontrados} página(s) encontrada(s) para "${termo}"` : "";
+    });
+  </script>
+</body>
+</html>

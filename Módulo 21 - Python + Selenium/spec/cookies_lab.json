@@ -1,0 +1,22 @@
+[
+  {
+    "domain": "localhost",
+    "expiry": 1797045062,
+    "httpOnly": false,
+    "name": "usuario_lab",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "Aluno%20Lab"
+  },
+  {
+    "domain": "localhost",
+    "expiry": 1797045062,
+    "httpOnly": false,
+    "name": "sessao_lab",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "tok_6fx8ud90p3"
+  }
+]

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta Processual · Formulário</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>.topo { background: #0f2a43; }</style>
+</head>
+<body>
+  <header class="topo">
+    <span class="marca">⚖️ Tribunal de Justiça de Selenópolis</span>
+    <nav id="menu-principal">
+      <a href="consulta.html" class="link-menu" id="link-inicio-consulta">Início</a>
+      <div class="menu-hover" id="menu-estados">
+        <a href="#" class="link-menu" id="gatilho-estados">Consultar processo por estado ▾</a>
+        <div class="submenu" id="lista-estados"></div>
+      </div>
+    </nav>
+  </header>
+  <div class="faixa-ficticia">🧪 Tribunal e processos FICTÍCIOS — portal criado só para treinar automação.</div>
+
+  <main class="conteudo-estreito">
+    <span class="tag" id="sigla-estado">—</span>
+    <h1 class="titulo-pagina" id="titulo-consulta">Consulta de Processos</h1>
+    <p class="subtitulo">Preencha os dados abaixo. O resultado abre numa <strong>nova janela</strong>.</p>
+
+    <form id="form-consulta" class="cartao" autocomplete="off">
+      <div class="campo"><label for="nome">Nome da parte</label><input type="text" id="nome" name="nome"></div>
+      <div class="campo"><label for="advogado">Advogado(a)</label><input type="text" id="advogado" name="advogado"></div>
+      <div class="grade-2">
+        <div class="campo"><label for="numero">Número do processo</label><input type="text" id="numero" name="numero" placeholder="0000000-00.2025.8.00.0000"></div>
+        <div class="campo"><label for="cidade">Cidade</label><select id="cidade" name="cidade"><option value="">Selecione...</option></select></div>
+      </div>
+      <div id="erro-consulta" class="mensagem mensagem-erro oculto">Preencha todos os campos.</div>
+      <button type="submit" class="botao botao-primario" id="botao-pesquisar">🔎 Pesquisar</button>
+      <p id="info-pesquisa" class="texto-suave"></p>
+    </form>
+  </main>
+
+  <script src="dados.js"></script>
+  <script>
+    const uf = new URLSearchParams(location.search).get("uf") || "SP";
+    const estado = ESTADOS[uf];
+    document.getElementById("sigla-estado").textContent = uf;
+    document.getElementById("titulo-consulta").textContent = `Consulta de Processos — ${estado.nome}`;
+    document.title = `Consulta Processual · ${estado.nome}`;
+    estado.cidades.forEach((c) => document.getElementById("cidade").insertAdjacentHTML("beforeend", `<option value="${c}">${c}</option>`));
+    ESTADOS_CONSULTA.forEach((s) => document.getElementById("lista-estados").insertAdjacentHTML("beforeend",
+      `<a href="consulta_processo.html?uf=${s}" class="opcao-estado" data-uf="${s}">${ESTADOS[s].nome}</a>`));
+
+    document.getElementById("form-consulta").addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const campos = ["nome", "advogado", "numero", "cidade"].map((id) => document.getElementById(id).value.trim());
+      if (campos.some((v) => !v)) { document.getElementById("erro-consulta").classList.remove("oculto"); return; }
+      document.getElementById("erro-consulta").classList.add("oculto");
+      const [nome, advogado, numero, cidade] = campos;
+      const confirmou = confirm(`Confirma a pesquisa do processo ${numero} em ${cidade}/${uf}?`);
+      if (!confirmou) { document.getElementById("info-pesquisa").textContent = "Pesquisa cancelada."; return; }
+      const params = new URLSearchParams({ nome, advogado, numero, cidade, uf });
+      window.open(`resultado_processo.html?${params}`, "_blank");
+      document.getElementById("info-pesquisa").textContent = `Pesquisa do processo ${numero} enviada — veja a nova janela.`;
+    });
+  </script>
+</body>
+</html>

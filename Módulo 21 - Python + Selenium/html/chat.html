@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatLab</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    body { background: #1e1b4b; height: 100vh; overflow: hidden; }
+    #app { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 30px); max-width: 1200px; margin: 0 auto; background: #fff; }
+    #painel-lateral { border-right: 1px solid var(--borda); display: flex; flex-direction: column; min-height: 0; }
+    .cabecalho-lateral { background: #312e81; color: #fff; padding: 1rem; font-weight: 800; font-size: 1.1rem; }
+    .caixa-busca { padding: .75rem; border-bottom: 1px solid var(--borda); }
+    #lista-contatos { overflow-y: auto; flex: 1; }
+    .contato { display: flex; gap: .75rem; align-items: center; padding: .75rem 1rem; cursor: pointer; border-bottom: 1px solid #f3f4f6; }
+    .contato:hover, .contato.ativo { background: var(--primaria-clara); }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; flex-shrink: 0; }
+    .nome-contato { font-weight: 700; display: block; }
+    .telefone-contato { color: var(--suave); font-size: .8rem; }
+    #painel-conversa { display: flex; flex-direction: column; min-height: 0; background: #f5f3ff; }
+    #cabecalho-conversa { background: #fff; padding: .9rem 1.25rem; border-bottom: 1px solid var(--borda); font-weight: 800; }
+    #mensagens { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+    .mensagem-chat { max-width: 65%; padding: .55rem .8rem; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.08); white-space: pre-wrap; }
+    .mensagem-chat.recebida { background: #fff; align-self: flex-start; }
+    .mensagem-chat.enviada { background: #c7d2fe; align-self: flex-end; }
+    .status-envio { font-size: .72rem; color: var(--suave); margin-left: .4rem; }
+    #rodape-conversa { display: flex; gap: .5rem; padding: .75rem; background: #fff; border-top: 1px solid var(--borda); align-items: flex-end; }
+    #caixa-mensagem { flex: 1; min-height: 42px; max-height: 120px; overflow-y: auto; }
+    #botao-enviar { border-radius: 50%; width: 44px; height: 44px; justify-content: center; padding: 0; }
+    #vazio { margin: auto; text-align: center; color: var(--suave); }
+    #tela-carregando { position: fixed; inset: 30px 0 0 0; background: #1e1b4b; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; z-index: 200; }
+    #erro-numero { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 150; }
+  </style>
+</head>
+<body>
+  <div class="faixa-ficticia">🧪 ChatLab é um mensageiro FICTÍCIO para treinar automação — nenhuma mensagem sai do seu computador.</div>
+
+  <div id="tela-carregando"><div style="font-size:3rem">💬</div><div><span class="spinner"></span> Carregando conversas...</div></div>
+
+  <div id="app">
+    <aside id="painel-lateral">
+      <div class="cabecalho-lateral">💬 ChatLab</div>
+      <div class="caixa-busca"><input type="search" id="busca-contato" placeholder="Pesquisar contato" title="Pesquisar contato"></div>
+      <div id="lista-contatos"></div>
+    </aside>
+    <section id="painel-conversa">
+      <div id="cabecalho-conversa">Nenhuma conversa aberta</div>
+      <div id="mensagens"><div id="vazio">Escolha um contato para começar 👈</div></div>
+      <div id="rodape-conversa" class="oculto">
+        <div id="caixa-mensagem" contenteditable="true" role="textbox" title="Digite uma mensagem" data-placeholder="Digite uma mensagem"></div>
+        <button class="botao botao-primario" id="botao-enviar" aria-label="Enviar" title="Enviar">➤</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="erro-numero" class="oculto">
+    <div class="modal"><h2>Número inválido</h2><p class="texto-suave" id="texto-erro-numero"></p><button class="botao botao-primario" id="botao-ok-erro">OK</button></div>
+  </div>
+
+  <script>
+    const CONTATOS = [
+      { nome: "Ana Souza", telefone: "5581900000001", cor: "#ef4444" },
+      { nome: "Bruno Lima", telefone: "5511900000002", cor: "#f59e0b" },
+      { nome: "Carla Mendes", telefone: "5521900000003", cor: "#10b981" },
+      { nome: "Diego Rocha", telefone: "5531900000004", cor: "#3b82f6" },
+      { nome: "Elisa Martins", telefone: "5541900000005", cor: "#8b5cf6" },
+      { nome: "Fábio Nunes", telefone: "5571900000006", cor: "#ec4899" },
+    ];
+    const historico = {};   // telefone -> lista de mensagens
+    let atual = null;
+    const $ = (id) => document.getElementById(id);
+
+    function formatarTelefone(t) { return `+${t.slice(0, 2)} (${t.slice(2, 4)}) ${t.slice(4, 9)}-${t.slice(9)}`; }
+
+    function desenharContatos(filtro = "") {
+      const termo = filtro.trim().toLowerCase();
+      $("lista-contatos").innerHTML = CONTATOS.filter((c) => !termo || c.nome.toLowerCase().includes(termo) || c.telefone.includes(termo))
+        .map((c) => `<div class="contato ${atual && atual.telefone === c.telefone ? "ativo" : ""}" data-telefone="${c.telefone}" title="${c.nome}">
+            <div class="avatar" style="background:${c.cor}">${c.nome[0]}</div>
+            <div><span class="nome-contato">${c.nome}</span><span class="telefone-contato">${formatarTelefone(c.telefone)}</span></div></div>`).join("");
+      document.querySelectorAll(".contato").forEach((el) => el.addEventListener("click", () => abrirConversa(el.dataset.telefone)));
+    }
+
+    function desenharMensagens() {
+      const lista = historico[atual.telefone] || [];
+      $("mensagens").innerHTML = lista.map((m, i) =>
+        `<div class="mensagem-chat ${m.tipo}" data-indice="${i}">${m.texto.replace(/</g, "&lt;")}${m.tipo === "enviada" ? `<span class="status-envio">${m.status}</span>` : ""}</div>`).join("");
+      $("mensagens").scrollTop = $("mensagens").scrollHeight;
+    }
+
+    function abrirConversa(telefone, textoInicial = "") {
+      atual = CONTATOS.find((c) => c.telefone === telefone);
+      if (!atual) {
+        $("texto-erro-numero").textContent = `O número ${telefone} não está no ChatLab.`;
+        $("erro-numero").classList.remove("oculto"); return;
+      }
+      historico[telefone] = historico[telefone] || [{ tipo: "recebida", texto: `Oi! Aqui é ${atual.nome.split(" ")[0]} 👋` }];
+      $("cabecalho-conversa").textContent = `${atual.nome} · ${formatarTelefone(atual.telefone)}`;
+      $("rodape-conversa").classList.remove("oculto");
+      $("caixa-mensagem").innerText = textoInicial;
+      desenharContatos($("busca-contato").value);
+      desenharMensagens();
+      $("caixa-mensagem").focus();
+    }
+
+    function enviar() {
+      const texto = $("caixa-mensagem").innerText.trim();
+      if (!atual || !texto) return;
+      const msg = { tipo: "enviada", texto, status: "🕓" };
+      historico[atual.telefone].push(msg);
+      $("caixa-mensagem").innerText = "";
+      desenharMensagens();
+      setTimeout(() => { msg.status = "✓✓"; desenharMensagens(); }, 600);
+    }
+
+    $("botao-enviar").addEventListener("click", enviar);
+    $("caixa-mensagem").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); }
+    });
+    $("busca-contato").addEventListener("input", (e) => desenharContatos(e.target.value));
+    $("botao-ok-erro").addEventListener("click", () => $("erro-numero").classList.add("oculto"));
+
+    // "login" demorado + abertura direta por link (?telefone=...&texto=...)
+    setTimeout(() => {
+      $("tela-carregando").classList.add("oculto");
+      desenharContatos();
+      const p = new URLSearchParams(location.search);
+      if (p.get("telefone")) abrirConversa(p.get("telefone"), p.get("texto") || "");
+    }, 2500);
+  </script>
+</body>
+</html>

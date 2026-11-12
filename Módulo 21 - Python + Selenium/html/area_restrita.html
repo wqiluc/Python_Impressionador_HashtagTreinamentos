@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Área Restrita</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script>
+    // roda antes de desenhar a página: sem cookie de sessão, volta pro login
+    const cookies = Object.fromEntries(document.cookie.split("; ").filter(Boolean).map((c) => c.split("=")));
+    if (!cookies.sessao_lab || !cookies.sessao_lab.startsWith("tok_")) location.replace("login.html?expirado=1");
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal"><a href="index.html" class="link-menu">Início</a><a href="#" class="link-menu" id="botao-sair">Sair</a></nav>
+  </header>
+
+  <main class="conteudo-estreito">
+    <section class="cartao">
+      <span class="tag">🔒 área restrita</span>
+      <h1 id="boas-vindas" style="margin-top:.5rem">Olá!</h1>
+      <p class="texto-suave">Você só vê esta página porque o navegador enviou um cookie de sessão válido.</p>
+      <table><tbody>
+        <tr><th>Cookie de sessão</th><td id="valor-sessao">—</td></tr>
+        <tr><th>Mensagens não lidas</th><td>3</td></tr>
+        <tr><th>Plano</th><td>Lab Pro (fictício)</td></tr>
+      </tbody></table>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("boas-vindas").textContent = `Olá, ${decodeURIComponent(cookies.usuario_lab || "aluno")}! 👋`;
+    document.getElementById("valor-sessao").textContent = cookies.sessao_lab;
+    document.getElementById("botao-sair").addEventListener("click", (e) => {
+      e.preventDefault();
+      document.cookie = "sessao_lab=; path=/; max-age=0";
+      document.cookie = "usuario_lab=; path=/; max-age=0";
+      location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

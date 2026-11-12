@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Esperas</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .barra { height: 12px; background: var(--borda); border-radius: 999px; overflow: hidden; }
+    .barra > div { height: 100%; width: 0; background: var(--primaria); transition: width .2s; }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal"><a href="index.html" class="link-menu">Início</a><a href="espera.html" class="link-menu ativo">Esperas</a></nav>
+  </header>
+
+  <main class="conteudo">
+    <h1 class="titulo-pagina">Coisas que demoram para aparecer</h1>
+    <p class="subtitulo">Cada cenário só começa quando você clica no botão dele — e cada um demora um tempo diferente.</p>
+
+    <div class="grade-secoes">
+      <section class="cartao">
+        <h2>1. Elemento que surge depois</h2>
+        <p class="texto-suave">A tabela só existe no HTML depois de ~3 s.</p>
+        <button class="botao botao-primario" id="botao-carregar">Carregar vendas</button>
+        <div id="area-tabela" style="margin-top:.75rem"></div>
+      </section>
+
+      <section class="cartao">
+        <h2>2. Botão que libera depois</h2>
+        <p class="texto-suave">O botão existe o tempo todo, mas fica desabilitado por ~4 s.</p>
+        <button class="botao" id="botao-iniciar-contagem">Solicitar aprovação</button>
+        <button class="botao botao-sucesso" id="botao-confirmar" disabled>Confirmar</button>
+        <p id="texto-contagem" class="texto-suave"></p>
+      </section>
+
+      <section class="cartao">
+        <h2>3. Texto que muda</h2>
+        <p class="texto-suave">O status passa por várias etapas até "Concluído".</p>
+        <button class="botao" id="botao-processar">Processar arquivo</button>
+        <p>Status: <strong id="status-processo">Aguardando</strong></p>
+        <div class="barra"><div id="barra-progresso"></div></div>
+      </section>
+
+      <section class="cartao">
+        <h2>4. Tela de carregamento por cima</h2>
+        <p class="texto-suave">Um overlay cobre a página por ~2,5 s. Clicar antes disso dá erro.</p>
+        <button class="botao" id="botao-recarregar-painel">Recarregar painel</button>
+        <button class="botao botao-primario" id="botao-atras-overlay">Botão atrás do overlay</button>
+        <p id="resultado-overlay" class="texto-suave"></p>
+      </section>
+
+      <section class="cartao">
+        <h2>5. Tempo imprevisível</h2>
+        <p class="texto-suave">O link de download aparece entre 1 e 5 s — cada vez um tempo diferente.</p>
+        <button class="botao" id="botao-gerar-relatorio">Gerar relatório</button>
+        <div id="area-download" style="margin-top:.75rem"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="overlay-carregamento" class="fundo-modal oculto"><div class="modal" style="text-align:center"><span class="spinner"></span><p>Carregando painel...</p></div></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    $("botao-carregar").addEventListener("click", () => {
+      $("area-tabela").innerHTML = '<span class="spinner" id="spinner-tabela"></span> Buscando no servidor...';
+      setTimeout(() => {
+        $("area-tabela").innerHTML = `
+          <table id="tabela-vendas"><thead><tr><th>Vendedor</th><th>Total</th></tr></thead><tbody>
+            <tr><td>Ana</td><td class="total">R$ 18.400</td></tr>
+            <tr><td>Bruno</td><td class="total">R$ 15.950</td></tr>
+            <tr><td>Carla</td><td class="total">R$ 21.300</td></tr>
+          </tbody></table>`;
+      }, 3000);
+    });
+
+    $("botao-iniciar-contagem").addEventListener("click", () => {
+      let restante = 4;
+      $("botao-confirmar").disabled = true;
+      $("texto-contagem").textContent = `Aguardando aprovação... ${restante}s`;
+      const t = setInterval(() => {
+        restante--;
+        if (restante <= 0) {
+          clearInterval(t); $("botao-confirmar").disabled = false; $("texto-contagem").textContent = "Aprovado! Pode confirmar.";
+        } else { $("texto-contagem").textContent = `Aguardando aprovação... ${restante}s`; }
+      }, 1000);
+    });
+    $("botao-confirmar").addEventListener("click", () => { $("texto-contagem").textContent = "✅ Confirmado!"; });
+
+    $("botao-processar").addEventListener("click", () => {
+      const etapas = [["Lendo arquivo...", 20], ["Validando linhas...", 45], ["Calculando totais...", 75], ["Salvando...", 90], ["Concluído ✅", 100]];
+      etapas.forEach(([texto, pct], i) => setTimeout(() => {
+        $("status-processo").textContent = texto; $("barra-progresso").style.width = pct + "%";
+      }, (i + 1) * 900));
+    });
+
+    $("botao-recarregar-painel").addEventListener("click", () => {
+      $("overlay-carregamento").classList.remove("oculto");
+      setTimeout(() => $("overlay-carregamento").classList.add("oculto"), 2500);
+    });
+    $("botao-atras-overlay").addEventListener("click", () => { $("resultado-overlay").textContent = "✅ Clique funcionou!"; });
+
+    $("botao-gerar-relatorio").addEventListener("click", () => {
+      $("area-download").innerHTML = '<span class="spinner"></span> Gerando...';
+      const tempo = 1000 + Math.random() * 4000;
+      setTimeout(() => {
+        $("area-download").innerHTML = `<a href="#" id="link-download" class="botao botao-sucesso">⬇️ Baixar relatório</a>
+          <small class="texto-suave" id="tempo-geracao"> (levou ${(tempo / 1000).toFixed(1)} s)</small>`;
+      }, tempo);
+    });
+  </script>
+</body>
+</html>

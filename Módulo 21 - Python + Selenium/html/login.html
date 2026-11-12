@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Login</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal"><a href="index.html" class="link-menu">Início</a><a href="area_restrita.html" class="link-menu">Área restrita</a></nav>
+  </header>
+
+  <main class="conteudo-estreito" style="max-width:460px">
+    <div id="aviso-expirado" class="mensagem mensagem-erro oculto">🔒 Você precisa estar logado para ver a área restrita.</div>
+    <form class="cartao" id="form-login">
+      <h1 style="font-size:1.4rem">🍪 Entrar no Lab</h1>
+      <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="aluno@lab.com"></div>
+      <div class="campo"><label for="senha">Senha</label><input type="password" id="senha" name="senha"></div>
+      <label class="linha" style="font-weight:400"><input type="checkbox" id="lembrar" checked> Manter conectado por 30 dias</label>
+      <div class="espaco"></div>
+      <button class="botao botao-primario" id="botao-login" type="submit" style="width:100%;justify-content:center">Entrar</button>
+      <div id="erro-login" class="mensagem mensagem-erro oculto">E-mail ou senha incorretos.</div>
+      <div class="espaco"></div>
+      <div class="mensagem mensagem-info" style="font-weight:400">🔑 Teste com <code>aluno@lab.com</code> / <code>lab123</code></div>
+    </form>
+  </main>
+
+  <script>
+    if (new URLSearchParams(location.search).get("expirado")) document.getElementById("aviso-expirado").classList.remove("oculto");
+    document.getElementById("form-login").addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value;
+      if (email !== "aluno@lab.com" || senha !== "lab123") {
+        document.getElementById("erro-login").classList.remove("oculto"); return;
+      }
+      const token = "tok_" + Math.random().toString(36).slice(2, 12);
+      const validade = document.getElementById("lembrar").checked ? `; max-age=${60 * 60 * 24 * 30}` : "";
+      document.cookie = `sessao_lab=${token}; path=/${validade}`;
+      document.cookie = `usuario_lab=${encodeURIComponent("Aluno Lab")}; path=/${validade}`;
+      location.href = "area_restrita.html";
+    });
+  </script>
+</body>
+</html>

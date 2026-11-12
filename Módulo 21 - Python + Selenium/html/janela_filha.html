@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Relatório</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="conteudo-estreito">
+    <span class="tag" id="tipo-janela">janela filha</span>
+    <h1 class="titulo-pagina" id="titulo-relatorio">Relatório</h1>
+    <p class="subtitulo" id="subtitulo-relatorio"></p>
+
+    <section class="cartao" id="bloco-dados">
+      <table id="tabela-relatorio"><thead><tr><th>Indicador</th><th>Valor</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <div class="espaco"></div>
+    <section class="cartao">
+      <div class="campo"><label for="comentario">Comentário para a janela principal</label><input type="text" id="comentario" placeholder="Escreva algo..."></div>
+      <div class="linha">
+        <button class="botao botao-primario" id="botao-enviar-comentario">Enviar comentário</button>
+        <button class="botao" id="botao-fechar-janela">Fechar esta janela</button>
+      </div>
+      <p id="confirmacao" class="texto-suave"></p>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const relatorio = params.get("relatorio") || "vendas";
+    const filial = params.get("filial");
+    const configuracoes = {
+      vendas: { titulo: "Relatório de Vendas — Novembro", sub: "Aberto por um link com target=_blank",
+                dados: [["Faturamento", "R$ 482.930,00"], ["Pedidos", "3.214"], ["Ticket médio", "R$ 150,25"]] },
+      metas: { titulo: "Calculadora de Metas", sub: "Aberta como pop-up (window.open)",
+               dados: [["Meta do mês", "R$ 500.000,00"], ["Realizado", "R$ 482.930,00"], ["Atingimento", "96,6%"]] },
+      filial: { titulo: `Filial ${filial}`, sub: "Uma de três abas abertas de uma vez",
+                dados: [["Faturamento", `R$ ${(hash(filial) % 90000 + 60000).toLocaleString("pt-BR")},00`], ["Vendedores", String(hash(filial) % 20 + 5)]] },
+    };
+    function hash(t) { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+    const conf = configuracoes[relatorio];
+    document.title = `Selenium Lab · ${conf.titulo}`;
+    document.getElementById("titulo-relatorio").textContent = conf.titulo;
+    document.getElementById("subtitulo-relatorio").textContent = conf.sub;
+    document.getElementById("tipo-janela").textContent = relatorio === "metas" ? "pop-up" : "nova aba";
+    const corpo = document.querySelector("#tabela-relatorio tbody");
+    conf.dados.forEach(([k, v]) => corpo.insertAdjacentHTML("beforeend", `<tr><td>${k}</td><td class="valor">${v}</td></tr>`));
+
+    const canal = new BroadcastChannel("selenium-lab-janelas");
+    document.getElementById("botao-enviar-comentario").addEventListener("click", () => {
+      const texto = document.getElementById("comentario").value || "(vazio)";
+      canal.postMessage(`[${conf.titulo}] ${texto}`);
+      document.getElementById("confirmacao").textContent = "✅ Comentário enviado para a janela principal.";
+    });
+    document.getElementById("botao-fechar-janela").addEventListener("click", () => window.close());
+  </script>
+</body>
+</html>

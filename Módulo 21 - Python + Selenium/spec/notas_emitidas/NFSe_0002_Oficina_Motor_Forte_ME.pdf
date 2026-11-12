@@ -1,0 +1,78 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 2970 >>
+stream
+0.31 0.27 0.9 rg 40 742 515 70 re f
+0.8 w 0.31 0.27 0.9 RG 40 742 515 70 re S
+BT 0.85 0.87 1 rg /F1 9 Tf 56 788 Td (PREFEITURA DE SELEN\323POLIS  \(munic\355pio fict\355cio\)) Tj ET
+BT 1 1 1 rg /F2 13 Tf 56 766 Td (NOTA FISCAL DE SERVI\307OS ELETR\324NICA \(NFS-e\)) Tj ET
+BT 0.85 0.87 1 rg /F1 8 Tf 56 750 Td (Selenium Lab \267 documento de treino, sem valor fiscal) Tj ET
+BT 0.85 0.87 1 rg /F1 8 Tf 445 788 Td (N\372mero da nota) Tj ET
+BT 1 1 1 rg /F2 18 Tf 445 764 Td (000002) Tj ET
+0.96 0.97 1 rg 40 700 515 34 re f
+0.8 w 0.82 0.84 0.88 RG 40 700 515 34 re S
+BT 0.42 0.45 0.5 rg /F1 7 Tf 52 721 Td (Data de emiss\343o) Tj ET
+BT 0.12 0.16 0.22 rg /F2 10 Tf 52 708 Td (11/11/2026 23:58) Tj ET
+BT 0.42 0.45 0.5 rg /F1 7 Tf 220 721 Td (C\363digo de verifica\347\343o) Tj ET
+BT 0.12 0.16 0.22 rg /F2 10 Tf 220 708 Td (41788380) Tj ET
+BT 0.42 0.45 0.5 rg /F1 7 Tf 400 721 Td (Inscri\347\343o municipal do tomador) Tj ET
+BT 0.12 0.16 0.22 rg /F2 10 Tf 400 708 Td (203040) Tj ET
+BT 0.31 0.27 0.9 rg /F2 9 Tf 40 680 Td (PRESTADOR DE SERVI\307OS) Tj ET
+0.8 w 0.82 0.84 0.88 RG 40 618 515 56 re S
+BT 0.12 0.16 0.22 rg /F2 10 Tf 52 656 Td (Selenium Lab Servi\347os de Automa\347\343o Ltda \(fict\355cia\)) Tj ET
+BT 0.12 0.16 0.22 rg /F1 9 Tf 52 641 Td (CNPJ 00.000.000/0001-00  \267  Rua dos Seletores, 404 \227 Centro \227 Selen\363polis/SL) Tj ET
+BT 0.42 0.45 0.5 rg /F1 9 Tf 52 627 Td (contato@seleniumlab.exemplo) Tj ET
+BT 0.31 0.27 0.9 rg /F2 9 Tf 40 600 Td (TOMADOR DE SERVI\307OS) Tj ET
+0.8 w 0.82 0.84 0.88 RG 40 510 515 84 re S
+BT 0.12 0.16 0.22 rg /F2 11 Tf 52 576 Td (Oficina Motor Forte ME) Tj ET
+BT 0.12 0.16 0.22 rg /F1 9 Tf 52 560 Td (CPF/CNPJ: 22.333.444/0001-55) Tj ET
+BT 0.12 0.16 0.22 rg /F1 9 Tf 52 545 Td (Endere\347o: Av. Brasil, 2500 \227 Centro) Tj ET
+BT 0.12 0.16 0.22 rg /F1 9 Tf 52 530 Td (Munic\355pio: S\343o Paulo/SP   \267   CEP: 01001-000) Tj ET
+BT 0.12 0.16 0.22 rg /F1 9 Tf 52 516 Td ( ) Tj ET
+BT 0.31 0.27 0.9 rg /F2 9 Tf 40 492 Td (DISCRIMINA\307\303O DOS SERVI\307OS) Tj ET
+0.8 w 0.82 0.84 0.88 RG 40 330 515 156 re S
+BT 0.12 0.16 0.22 rg /F1 10 Tf 52 466 Td (Desenvolvimento de dashboard de controle de ordens de servi\347o) Tj ET
+BT 0.31 0.27 0.9 rg /F2 9 Tf 40 306 Td (VALORES) Tj ET
+0.96 0.97 1 rg 40 240 515 60 re f
+0.8 w 0.82 0.84 0.88 RG 40 240 515 60 re S
+BT 0.42 0.45 0.5 rg /F1 7 Tf 52 280 Td (Quantidade) Tj ET
+BT 0.12 0.16 0.22 rg /F2 13 Tf 52 262 Td (1) Tj ET
+BT 0.42 0.45 0.5 rg /F1 7 Tf 200 280 Td (Valor unit\341rio) Tj ET
+BT 0.12 0.16 0.22 rg /F2 13 Tf 200 262 Td (R$ 3.200,00) Tj ET
+BT 0.31 0.27 0.9 rg /F2 7 Tf 380 280 Td (VALOR TOTAL DA NOTA) Tj ET
+BT 0.31 0.27 0.9 rg /F2 16 Tf 380 260 Td (R$ 3.200,00) Tj ET
+0.8 w 0.82 0.84 0.88 RG 40 90 m 555 90 l S
+BT 0.42 0.45 0.5 rg /F1 8 Tf 40 74 Td (Documento FICT\315CIO gerado pelo site de treino do M\363dulo 21 \(Python + Selenium\).) Tj ET
+BT 0.42 0.45 0.5 rg /F1 8 Tf 40 62 Td (N\343o possui validade fiscal. Nenhum dado aqui corresponde a pessoas ou empresas reais.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3478
+%%EOF

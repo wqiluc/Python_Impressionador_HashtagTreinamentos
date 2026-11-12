@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Alertas</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab</a>
+    <nav id="menu-principal"><a href="index.html" class="link-menu">Início</a><a href="alertas.html" class="link-menu ativo">Alertas</a></nav>
+  </header>
+
+  <main class="conteudo-estreito">
+    <h1 class="titulo-pagina">Alertas do navegador</h1>
+    <p class="subtitulo">Os três primeiros botões abrem caixas <strong>nativas</strong> do navegador (JavaScript). O último abre um modal feito em HTML — que <em>não</em> é um alerta.</p>
+
+    <div class="grade-secoes">
+      <section class="cartao">
+        <h2>1. alert()</h2>
+        <p class="texto-suave">Só informa. Tem apenas o botão OK.</p>
+        <button class="botao botao-primario" id="botao-alert">Exportar relatório</button>
+        <p id="resultado-alert" class="texto-suave"></p>
+      </section>
+      <section class="cartao">
+        <h2>2. confirm()</h2>
+        <p class="texto-suave">Pergunta Sim/Não (OK ou Cancelar).</p>
+        <button class="botao botao-perigo" id="botao-confirm">Excluir arquivo</button>
+        <p id="resultado-confirm" class="texto-suave"></p>
+      </section>
+      <section class="cartao">
+        <h2>3. prompt()</h2>
+        <p class="texto-suave">Pede um texto antes de continuar.</p>
+        <button class="botao" id="botao-prompt">Personalizar saudação</button>
+        <p id="resultado-prompt" class="texto-suave"></p>
+      </section>
+      <section class="cartao">
+        <h2>4. Alerta atrasado</h2>
+        <p class="texto-suave">O alerta só aparece depois de um processamento (≈ 2,5 s).</p>
+        <button class="botao" id="botao-alerta-atrasado">Gerar relatório pesado</button>
+        <p id="resultado-atrasado" class="texto-suave"></p>
+      </section>
+      <section class="cartao">
+        <h2>5. Modal em HTML</h2>
+        <p class="texto-suave">Parece um pop-up, mas é só uma &lt;div&gt; na página.</p>
+        <button class="botao" id="botao-modal">Abrir aviso de cookies</button>
+        <p id="resultado-modal" class="texto-suave"></p>
+      </section>
+    </div>
+  </main>
+
+  <div id="fundo-modal" class="fundo-modal oculto">
+    <div class="modal" role="dialog" aria-labelledby="titulo-modal">
+      <h2 id="titulo-modal">🍪 Este site usa cookies</h2>
+      <p class="texto-suave">Usamos cookies fictícios para melhorar sua experiência fictícia.</p>
+      <div class="linha">
+        <button class="botao botao-primario" id="botao-aceitar-cookies">Aceitar</button>
+        <button class="botao" id="botao-fechar-modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("botao-alert").addEventListener("click", () => {
+      alert("Relatório exportado com sucesso!");
+      $("resultado-alert").textContent = "✅ Alerta fechado — o script continuou.";
+    });
+    $("botao-confirm").addEventListener("click", () => {
+      const ok = confirm("Tem certeza que deseja excluir o arquivo vendas_2025.xlsx?");
+      $("resultado-confirm").textContent = ok ? "🗑️ Arquivo excluído." : "↩️ Exclusão cancelada.";
+    });
+    $("botao-prompt").addEventListener("click", () => {
+      const nome = prompt("Como você quer ser chamado(a)?", "Aluno");
+      $("resultado-prompt").textContent = nome === null ? "Você cancelou o prompt." : `👋 Olá, ${nome}!`;
+    });
+    $("botao-alerta-atrasado").addEventListener("click", () => {
+      $("resultado-atrasado").innerHTML = '<span class="spinner"></span> Processando...';
+      setTimeout(() => {
+        alert("Relatório pesado finalizado: 12.430 linhas processadas.");
+        $("resultado-atrasado").textContent = "✅ Processamento concluído.";
+      }, 2500);
+    });
+    $("botao-modal").addEventListener("click", () => $("fundo-modal").classList.remove("oculto"));
+    $("botao-aceitar-cookies").addEventListener("click", () => {
+      $("fundo-modal").classList.add("oculto"); $("resultado-modal").textContent = "🍪 Cookies aceitos (modal HTML).";
+    });
+    $("botao-fechar-modal").addEventListener("click", () => {
+      $("fundo-modal").classList.add("oculto"); $("resultado-modal").textContent = "Modal fechado sem aceitar.";
+    });
+  </script>
+</body>
+</html>

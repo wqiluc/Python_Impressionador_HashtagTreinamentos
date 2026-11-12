@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta Processual · Selenópolis</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .topo { background: #0f2a43; }
+    .banner { background: linear-gradient(120deg, #0f2a43, #1d4f7a); color: #fff; border-radius: var(--raio); padding: 2rem; }
+    .banner p { opacity: .85; }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <span class="marca">⚖️ Tribunal de Justiça de Selenópolis</span>
+    <nav id="menu-principal">
+      <a href="consulta.html" class="link-menu ativo">Início</a>
+      <div class="menu-hover" id="menu-estados">
+        <a href="#" class="link-menu" id="gatilho-estados">Consultar processo por estado ▾</a>
+        <div class="submenu" id="lista-estados"></div>
+      </div>
+      <a href="index.html" class="link-menu">Selenium Lab</a>
+    </nav>
+  </header>
+  <div class="faixa-ficticia">🧪 Tribunal e processos FICTÍCIOS — portal criado só para treinar automação.</div>
+
+  <main class="conteudo">
+    <section class="banner">
+      <h1>Portal de Consulta Processual</h1>
+      <p>Para consultar um processo, passe o mouse em <strong>"Consultar processo por estado ▾"</strong> no topo e escolha a UF.</p>
+    </section>
+    <div class="espaco"></div>
+    <div class="grade-secoes">
+      <section class="cartao"><h2>1️⃣ Escolha o estado</h2><p class="texto-suave">O menu só aparece com o mouse em cima.</p></section>
+      <section class="cartao"><h2>2️⃣ Preencha os dados</h2><p class="texto-suave">Nome, advogado, número e cidade.</p></section>
+      <section class="cartao"><h2>3️⃣ Confirme a pesquisa</h2><p class="texto-suave">Um alerta pede confirmação.</p></section>
+      <section class="cartao"><h2>4️⃣ Veja o resultado</h2><p class="texto-suave">Ele abre numa nova janela — e demora um pouco.</p></section>
+    </div>
+  </main>
+
+  <script src="dados.js"></script>
+  <script>
+    const lista = document.getElementById("lista-estados");
+    ESTADOS_CONSULTA.forEach((uf) => {
+      lista.insertAdjacentHTML("beforeend",
+        `<a href="consulta_processo.html?uf=${uf}" class="opcao-estado" data-uf="${uf}">${ESTADOS[uf].nome}</a>`);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium Lab · Feed Infinito</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .post { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.1rem 1.25rem; margin-bottom: .9rem; box-shadow: var(--sombra); }
+    .post .autor { color: var(--suave); font-size: .82rem; }
+    .curtidas { font-size: .85rem; color: var(--perigo); font-weight: 700; }
+    #botao-topo { position: fixed; right: 18px; bottom: 18px; z-index: 60; }
+    #newsletter { background: #111827; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="topo" id="cabecalho-fixo">
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="Logo do Selenium Lab" width="32" height="32"> Selenium Lab · Blog</a>
+    <nav id="menu-principal"><a href="index.html" class="link-menu">Início</a><a href="scroll.html" class="link-menu ativo">Feed</a></nav>
+  </header>
+
+  <main class="conteudo-estreito">
+    <h1 class="titulo-pagina">Feed de dicas de automação</h1>
+    <p class="subtitulo">Começa com 10 posts. Ao chegar perto do fim da página, mais 10 são carregados (até 40).</p>
+    <p>Posts carregados: <strong id="contador-posts">0</strong></p>
+    <div id="feed"></div>
+    <div id="carregando-mais" class="oculto" style="text-align:center;padding:1rem"><span class="spinner"></span> Carregando mais posts...</div>
+    <div id="fim-feed" class="mensagem mensagem-sucesso oculto" style="text-align:center">🎉 Você chegou ao fim do feed!</div>
+
+    <section class="cartao" id="newsletter">
+      <h2>📬 Assine a newsletter</h2>
+      <p style="opacity:.8">Este bloco fica lá embaixo — o Selenium precisa rolar até ele.</p>
+      <div class="linha">
+        <input type="email" id="email-newsletter" placeholder="seu@email.com" style="max-width:280px">
+        <button class="botao botao-primario" id="botao-assinar">Assinar</button>
+      </div>
+      <p id="resultado-newsletter"></p>
+    </section>
+  </main>
+
+  <button class="botao botao-primario oculto" id="botao-topo">⬆ Topo</button>
+
+  <script>
+    const DICAS = ["Prefira IDs a XPaths absolutos", "Use WebDriverWait em vez de time.sleep", "Feche o navegador com quit()",
+      "Teste seus seletores no DevTools (Ctrl+F)", "Guarde credenciais fora do código", "Use headless em servidores",
+      "Trate exceções específicas, não genéricas", "Faça prints quando algo der errado", "Respeite os termos de uso dos sites",
+      "Não sobrecarregue servidores com requisições"];
+    let total = 0, carregando = false;
+    const MAXIMO = 40;
+
+    function adicionarPosts(qtd) {
+      const feed = document.getElementById("feed");
+      for (let i = 0; i < qtd && total < MAXIMO; i++) {
+        total++;
+        feed.insertAdjacentHTML("beforeend", `
+          <article class="post" id="post-${total}" data-numero="${total}">
+            <h2 class="titulo-post" style="font-size:1.05rem">#${total} · ${DICAS[(total - 1) % DICAS.length]}</h2>
+            <p class="autor">por Bot ${((total * 7) % 5) + 1} · ${((total * 3) % 12) + 1} min de leitura</p>
+            <span class="curtidas">♥ ${(total * 37) % 200 + 10}</span>
+          </article>`);
+      }
+      document.getElementById("contador-posts").textContent = total;
+      if (total >= MAXIMO) document.getElementById("fim-feed").classList.remove("oculto");
+    }
+
+    adicionarPosts(10);
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("botao-topo").classList.toggle("oculto", window.scrollY < 600);
+      const pertoDoFim = window.innerHeight + window.scrollY >= document.body.scrollHeight - 400;
+      if (pertoDoFim && !carregando && total < MAXIMO) {
+        carregando = true;
+        document.getElementById("carregando-mais").classList.remove("oculto");
+        setTimeout(() => {
+          adicionarPosts(10);
+          document.getElementById("carregando-mais").classList.add("oculto");
+          carregando = false;
+        }, 700);
+      }
+    });
+
+    document.getElementById("botao-topo").addEventListener("click", () => window.scrollTo({ top: 0 }));
+    document.getElementById("botao-assinar").addEventListener("click", () => {
+      const email = document.getElementById("email-newsletter").value || "(vazio)";
+      document.getElementById("resultado-newsletter").textContent = `✅ ${email} inscrito na newsletter!`;
+    });
+  </script>
+</body>
+</html>

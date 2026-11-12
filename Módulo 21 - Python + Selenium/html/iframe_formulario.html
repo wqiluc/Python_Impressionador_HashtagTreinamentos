@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Newsletter (dentro do iframe)</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    body { background: #eef2ff; padding: 1rem; }
+    iframe { width: 100%; border: 3px dashed #a5b4fc; border-radius: 10px; background: #fff; }
+  </style>
+</head>
+<body>
+  <span class="tag">📦 iframe nível 1</span>
+  <h2 id="titulo-frame" style="margin-top:.5rem">Assine a newsletter</h2>
+  <div class="campo"><label for="email-frame">E-mail</label><input type="email" id="email-frame" placeholder="voce@exemplo.com"></div>
+  <p style="font-family:ui-monospace,Menlo,monospace;font-size:.75rem;color:#3730a3">&lt;iframe id="frame-termos"&gt; (iframe dentro do iframe)</p>
+  <iframe id="frame-termos" src="iframe_interno.html?modo=termos" height="96" title="Termos"></iframe>
+  <div class="espaco"></div>
+  <button class="botao botao-primario" id="botao-inscrever">Inscrever</button>
+  <p id="mensagem-frame" class="texto-suave"></p>
+
+  <script>
+    document.getElementById("botao-inscrever").addEventListener("click", () => {
+      const email = document.getElementById("email-frame").value;
+      const frameTermos = document.getElementById("frame-termos").contentDocument;
+      const aceitou = frameTermos && frameTermos.getElementById("aceito-termos-frame").checked;
+      const msg = document.getElementById("mensagem-frame");
+      if (!email) { msg.textContent = "⚠️ Informe um e-mail."; return; }
+      if (!aceitou) { msg.textContent = "⚠️ Aceite os termos (no iframe de dentro)."; return; }
+      msg.textContent = `✅ ${email} inscrito com sucesso!`;
+    });
+  </script>
+</body>
+</html>

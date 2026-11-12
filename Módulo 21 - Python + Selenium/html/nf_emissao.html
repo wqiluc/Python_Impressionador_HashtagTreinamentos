@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFS-e Selenópolis · Emitir Nota</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="marca">🏛️ NFS-e · Prefeitura de Selenópolis</span>
+    <nav id="menu-principal">
+      <span class="link-menu" id="usuario-logado">👤 —</span>
+      <a href="#" class="link-menu" id="link-sair">Sair</a>
+    </nav>
+  </header>
+  <div class="faixa-ficticia">🧪 Sistema FICTÍCIO — as notas geradas não têm valor fiscal.</div>
+
+  <main class="conteudo-estreito">
+    <h1 class="titulo-pagina">Emitir Nota Fiscal de Serviço</h1>
+    <p class="subtitulo">Preencha os dados do tomador do serviço e clique em <strong>Gerar Nota</strong>. O PDF é aberto numa nova aba.</p>
+
+    <form id="form-nota" class="cartao" action="/api/nota.pdf" method="get" target="_blank">
+      <h2 style="font-size:1.05rem">👥 Tomador do serviço</h2>
+      <div class="campo"><label for="nome">Nome / Razão social</label><input type="text" id="nome" name="nome"></div>
+      <div class="grade-2">
+        <div class="campo"><label for="cnpj">CPF / CNPJ</label><input type="text" id="cnpj" name="cnpj"></div>
+        <div class="campo"><label for="inscricao">Inscrição municipal</label><input type="text" id="inscricao" name="inscricao"></div>
+      </div>
+      <div class="campo"><label for="endereco">Endereço</label><input type="text" id="endereco" name="endereco"></div>
+      <div class="grade-3">
+        <div class="campo"><label for="bairro">Bairro</label><input type="text" id="bairro" name="bairro"></div>
+        <div class="campo"><label for="municipio">Município</label><input type="text" id="municipio" name="municipio"></div>
+        <div class="campo"><label for="cep">CEP</label><input type="text" id="cep" name="cep"></div>
+      </div>
+      <div class="campo">
+        <label for="uf">UF</label>
+        <select id="uf" name="uf"><option value="">Selecione...</option></select>
+      </div>
+
+      <h2 style="font-size:1.05rem;margin-top:1rem">🧾 Serviço prestado</h2>
+      <div class="campo"><label for="descricao">Descrição do serviço</label><textarea id="descricao" name="descricao"></textarea></div>
+      <div class="grade-3">
+        <div class="campo"><label for="quantidade">Quantidade</label><input type="text" id="quantidade" name="quantidade"></div>
+        <div class="campo"><label for="valor-unitario">Valor unitário (R$)</label><input type="text" id="valor-unitario" name="valor_unitario"></div>
+        <div class="campo"><label for="valor-total">Valor total (R$)</label><input type="text" id="valor-total" name="valor_total"></div>
+      </div>
+
+      <div id="erro-nota" class="mensagem mensagem-erro oculto"></div>
+      <button type="submit" id="botao-gerar" class="botao botao-sucesso">📄 Gerar Nota</button>
+    </form>
+
+    <section class="cartao" style="margin-top:1rem">
+      <h2 style="font-size:1.05rem">📚 Notas geradas nesta sessão: <span id="total-notas">0</span></h2>
+      <ul id="historico-notas" class="texto-suave"></ul>
+    </section>
+  </main>
+
+  <script src="dados.js"></script>
+  <script>
+    // sem login, volta para a tela de login
+    const usuario = sessionStorage.getItem("nf_usuario");
+    if (!usuario) location.replace("nf_login.html");
+    document.getElementById("usuario-logado").textContent = `👤 ${usuario}`;
+    document.getElementById("link-sair").addEventListener("click", (e) => {
+      e.preventDefault(); sessionStorage.clear(); location.href = "nf_login.html";
+    });
+
+    Object.entries(ESTADOS).forEach(([sigla]) => {
+      document.getElementById("uf").insertAdjacentHTML("beforeend", `<option value="${sigla}">${sigla}</option>`);
+    });
+
+    const historico = JSON.parse(sessionStorage.getItem("nf_historico") || "[]");
+    function desenharHistorico() {
+      document.getElementById("total-notas").textContent = historico.length;
+      document.getElementById("historico-notas").innerHTML =
+        historico.map((h) => `<li class="nota-gerada">${h}</li>`).join("");
+    }
+    desenharHistorico();
+
+    document.getElementById("form-nota").addEventListener("submit", (evento) => {
+      const obrigatorios = ["nome", "cnpj", "endereco", "municipio", "uf", "descricao", "valor-total"];
+      const faltando = obrigatorios.filter((id) => !document.getElementById(id).value.trim());
+      const erro = document.getElementById("erro-nota");
+      if (faltando.length) {
+        evento.preventDefault();
+        erro.textContent = `Preencha os campos obrigatórios: ${faltando.join(", ")}`;
+        erro.classList.remove("oculto");
+        return;
+      }
+      erro.classList.add("oculto");
+      const nome = document.getElementById("nome").value;
+      const total = document.getElementById("valor-total").value;
+      historico.push(`${new Date().toLocaleTimeString("pt-BR")} — ${nome} — R$ ${total}`);
+      sessionStorage.setItem("nf_historico", JSON.stringify(historico));
+      desenharHistorico();
+    });
+  </script>
+</body>
+</html>
