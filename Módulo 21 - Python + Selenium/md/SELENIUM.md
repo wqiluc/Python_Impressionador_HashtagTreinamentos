@@ -4,7 +4,7 @@
 <img src="https://img.shields.io/badge/Jupyter-111827?style=flat-square&logo=jupyter&logoColor=F37626" height="28"/>
 <img src="https://img.shields.io/badge/Python-111827?style=flat-square&logo=python&logoColor=3776AB" height="28"/>
 <img src="https://img.shields.io/badge/Selenium-4.52-43B02A?style=for-the-badge&logo=selenium&logoColor=white" height="28" alt="Selenium"/>
-<img src="https://img.shields.io/badge/Google_Chrome-WebDriver-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" height="28" alt="Chrome"/>
+<img src="https://img.shields.io/badge/Safari-safaridriver-006CFF?style=for-the-badge&logo=safari&logoColor=white" height="28" alt="Safari"/>
 <img src="https://img.shields.io/badge/Aulas-152%E2%80%93185-informational?style=for-the-badge" height="28" alt="Aulas"/>
 </p>
 
@@ -22,10 +22,48 @@ Cheat sheet do **Módulo 21 — Python + Selenium**: tudo o que os 34 notebooks 
 | `spec/` | planilhas de entrada (`NotasEmitir.xlsx`, `Processos.xlsx`, `Contatos.xlsx`) e saídas geradas |
 | `img/` | diagramas e prints usados nos notebooks |
 
+
+---
+
+<h2 align="left">▶️ Como rodar: </h2>
+
+| Item | Caminho / versão |
+|---|---|
+| 🐍 Interpretador (`.venv`, Python 3.14.6) | `/Users/lucaspaguettipereira/Documents/GitHub/Python_Impressionador_HashtagTreinamentos/.venv/bin/python` |
+| 📁 O mesmo, relativo à pasta do módulo | `../../.venv/bin/python` |
+| 🧪 Selenium instalado na `.venv` | `4.52.0` |
+| 🧭 `safaridriver` (já vem no macOS) | `/usr/bin/safaridriver` |
+| 💻 VS Code / Jupyter | `Python: Select Interpreter` (e o kernel do notebook) → cole o caminho do interpretador acima |
+
 ```bash
-# explorar o site de treino no seu Chrome (a partir da pasta do módulo)
-python html/servidor.py        # → http://localhost:8765
+# a partir da pasta do módulo
+cd "Módulo 21 - Python + Selenium"
+PY=../../.venv/bin/python
+
+$PY html/servidor.py                                    # site de treino → http://localhost:8765
+$PY python/172-emitir_notas_fiscais.py --headless       # exercício das notas fiscais
+$PY python/178-consulta_processos.py --headless         # exercício da consulta de processos
+$PY python/183-envio_de_mensagens.py --headless         # desafio de mensagens (ChatLab)
 ```
+
+> Tire o `--headless` para ver o Chrome trabalhando na tela.
+
+**🧭 Testando no Safari (Mac):**
+
+```bash
+safaridriver --enable    # só na 1ª vez (pede a senha do Mac)
+                         # ou: Safari ▸ Ajustes ▸ Avançado ▸ "Mostrar recursos para desenvolvedores web"
+                         #     e depois Desenvolvedor ▸ "Permitir Automação Remota"
+
+$PY -c "from selenium import webdriver; n = webdriver.Safari(); n.get('https://www.python.org'); print(n.title); n.quit()"
+```
+
+| Safari × Chrome | Diferença |
+|---|---|
+| `webdriver.Safari()` | usa o `safaridriver` do sistema — não precisa baixar nada |
+| Sem `--headless` | o Safari **sempre** abre a janela |
+| Sem `ChromeOptions` | `prefs` de download, `--user-data-dir` e CDP (print da página inteira) são só do Chrome |
+| Uma sessão por vez | não dá para abrir dois `webdriver.Safari()` ao mesmo tempo |
 
 ---
 
