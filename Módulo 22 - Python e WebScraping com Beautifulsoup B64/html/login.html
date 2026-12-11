@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login · Soup Lab</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/index.html"><img src="/img/logo.svg" alt="Logo do Soup Lab" width="34" height="34"> Soup Lab</a>
+    <nav class="menu">
+      <ul>
+        <li><a href="/index.html">Início</a></li>
+        <li><a href="/noticias.html">Notícias</a></li>
+        <li><a href="/vagas.html">Vagas</a></li>
+        <li><a href="/produto.html">Produto</a></li>
+        <li><a href="/cripto.html">Cripto</a></li>
+        <li><a href="/ofertas.html">Ofertas</a></li>
+        <li><a href="/campeonato.html">Liga</a></li>
+        <li><a href="/livraria/index.html">Livraria</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="faixa-aviso">🔐 Login de treino. O servidor troca o token escondido a cada acesso (aula 192).</div>
+  <main class="container">
+    <div class="caixa-login cartao">
+      <h1 id="titulo">🔐 Área do assinante</h1>
+      {{MENSAGEM}}
+      <p class="dica-login">Credenciais de treino: usuário <strong>aluno</strong> · senha <strong>soup123</strong></p>
+      <form id="form-login" action="/login" method="post">
+        <input type="hidden" name="token" value="{{TOKEN}}">
+        <label for="usuario">Usuário</label>
+        <input type="text" id="usuario" name="usuario" autocomplete="username">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" autocomplete="current-password">
+        <button class="botao" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+  <footer class="rodape">
+    <p>Soup Lab · site de treino do Módulo 22 (Python Impressionador) · todos os dados são <strong>fictícios</strong>.</p>
+  </footer>
+</body>
+</html>

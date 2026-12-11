@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vagas Lab · Soup Lab</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/index.html"><img src="/img/logo.svg" alt="Logo do Soup Lab" width="34" height="34"> Soup Lab</a>
+    <nav class="menu">
+      <ul>
+        <li><a href="/index.html">Início</a></li>
+        <li><a href="/noticias.html">Notícias</a></li>
+        <li><a href="/vagas.html" class="ativo">Vagas</a></li>
+        <li><a href="/produto.html">Produto</a></li>
+        <li><a href="/cripto.html">Cripto</a></li>
+        <li><a href="/ofertas.html">Ofertas</a></li>
+        <li><a href="/campeonato.html">Liga</a></li>
+        <li><a href="/livraria/index.html">Livraria</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="faixa-aviso">💼 Vagas e empresas fictícias, criadas para treino.</div>
+  <main class="container">
+    <h1 id="titulo-pagina">Vagas Lab</h1>
+    <p class="subtitulo">Oportunidades em dados, automação e desenvolvimento. <strong id="total-vagas">10</strong> vagas abertas.</p>
+    <div class="layout-vagas">
+      <aside class="filtros cartao">
+        <h3>Filtros</h3>
+        <label for="busca">Buscar</label>
+        <input type="text" id="busca" name="busca" placeholder="Cargo ou tecnologia">
+        <label for="filtro-modelo">Modelo</label>
+        <select id="filtro-modelo" name="modelo">
+          <option value="">Todos</option>
+          <option value="remoto">Remoto</option>
+          <option value="hibrido">Híbrido</option>
+          <option value="presencial">Presencial</option>
+        </select>
+        <p class="dica"><small>Atualizado em <span id="atualizacao">11/12/2026</span></small></p>
+      </aside>
+      <section id="lista-vagas">
+      <div class="vaga destaque remoto" id="vaga-1" data-nivel="Júnior" data-salario="4500" data-publicada="2026-12-10">
+        <span class="selo-destaque">⭐ Vaga em destaque</span>
+        <h3 class="cargo">Desenvolvedor(a) Python Júnior</h3>
+        <p class="empresa">Dados & Cia</p>
+        <p class="local"><span class="cidade">Recife</span> - <span class="uf">PE</span></p>
+        <span class="modelo">Remoto</span>
+        <p class="salario">R$ 4.500,00</p>
+        <ul class="tecnologias"><li>Python</li><li>Pandas</li><li>SQL</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=1">Candidatar-se</a>
+      </div>
+      <div class="vaga hibrido" id="vaga-2" data-nivel="Pleno" data-salario="8200" data-publicada="2026-12-10">
+        <h3 class="cargo">Analista de Dados Pleno</h3>
+        <p class="empresa">Varejo Smart</p>
+        <p class="local"><span class="cidade">São Paulo</span> - <span class="uf">SP</span></p>
+        <span class="modelo">Híbrido</span>
+        <p class="salario">R$ 8.200,00</p>
+        <ul class="tecnologias"><li>Python</li><li>Power BI</li><li>SQL</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=2">Candidatar-se</a>
+      </div>
+      <div class="vaga destaque remoto" id="vaga-3" data-nivel="Sênior" data-salario="15500" data-publicada="2026-12-09">
+        <span class="selo-destaque">⭐ Vaga em destaque</span>
+        <h3 class="cargo">Engenheiro(a) de Dados Sênior</h3>
+        <p class="empresa">Banco Lab</p>
+        <p class="local"><span class="cidade">São Paulo</span> - <span class="uf">SP</span></p>
+        <span class="modelo">Remoto</span>
+        <p class="salario">R$ 15.500,00</p>
+        <ul class="tecnologias"><li>Python</li><li>Spark</li><li>AWS</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=3">Candidatar-se</a>
+      </div>
+      <div class="vaga presencial" id="vaga-4" data-nivel="Estágio" data-salario="1800" data-publicada="2026-12-09">
+        <h3 class="cargo">Estágio em Automação</h3>
+        <p class="empresa">LogiTrack</p>
+        <p class="local"><span class="cidade">Campinas</span> - <span class="uf">SP</span></p>
+        <span class="modelo">Presencial</span>
+        <p class="salario">R$ 1.800,00</p>
+        <ul class="tecnologias"><li>Python</li><li>Excel</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=4">Candidatar-se</a>
+      </div>
+      <div class="vaga hibrido" id="vaga-5" data-nivel="Pleno" data-publicada="2026-12-08">
+        <h3 class="cargo">Desenvolvedor(a) Web Pleno</h3>
+        <p class="empresa">Pixel Studio</p>
+        <p class="local"><span class="cidade">Curitiba</span> - <span class="uf">PR</span></p>
+        <span class="modelo">Híbrido</span>
+        <p class="salario">A combinar</p>
+        <ul class="tecnologias"><li>JavaScript</li><li>React</li><li>CSS</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=5">Candidatar-se</a>
+      </div>
+      <div class="vaga destaque remoto" id="vaga-6" data-nivel="Pleno" data-salario="11000" data-publicada="2026-12-08">
+        <span class="selo-destaque">⭐ Vaga em destaque</span>
+        <h3 class="cargo">Cientista de Dados Pleno</h3>
+        <p class="empresa">Saúde+ Digital</p>
+        <p class="local"><span class="cidade">Belo Horizonte</span> - <span class="uf">MG</span></p>
+        <span class="modelo">Remoto</span>
+        <p class="salario">R$ 11.000,00</p>
+        <ul class="tecnologias"><li>Python</li><li>Scikit-learn</li><li>SQL</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=6">Candidatar-se</a>
+      </div>
+      <div class="vaga presencial" id="vaga-7" data-nivel="Pleno" data-salario="6500" data-publicada="2026-12-07">
+        <h3 class="cargo">Analista de Automação RPA</h3>
+        <p class="empresa">FinPlanner</p>
+        <p class="local"><span class="cidade">Florianópolis</span> - <span class="uf">SC</span></p>
+        <span class="modelo">Presencial</span>
+        <p class="salario">R$ 6.500,00</p>
+        <ul class="tecnologias"><li>Python</li><li>Selenium</li><li>BeautifulSoup</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=7">Candidatar-se</a>
+      </div>
+      <div class="vaga remoto encerrada" id="vaga-8" data-nivel="Sênior" data-salario="16800" data-publicada="2026-12-05">
+        <span class="selo-encerrada">Encerrada</span>
+        <h3 class="cargo">Desenvolvedor(a) Back-end Sênior</h3>
+        <p class="empresa">Nuvem Azul Tech</p>
+        <p class="local"><span class="cidade">Porto Alegre</span> - <span class="uf">RS</span></p>
+        <span class="modelo">Remoto</span>
+        <p class="salario">R$ 16.800,00</p>
+        <ul class="tecnologias"><li>Python</li><li>Django</li><li>Docker</li></ul>
+        <span class="botao-desativado">Inscrições encerradas</span>
+      </div>
+      <div class="vaga presencial" id="vaga-9" data-nivel="Júnior" data-salario="4200" data-publicada="2026-12-06">
+        <h3 class="cargo">Analista de BI Júnior</h3>
+        <p class="empresa">AgroSense</p>
+        <p class="local"><span class="cidade">Goiânia</span> - <span class="uf">GO</span></p>
+        <span class="modelo">Presencial</span>
+        <p class="salario">R$ 4.200,00</p>
+        <ul class="tecnologias"><li>SQL</li><li>Power BI</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=9">Candidatar-se</a>
+      </div>
+      <div class="vaga hibrido" id="vaga-10" data-nivel="Sênior" data-salario="13900" data-publicada="2026-12-06">
+        <h3 class="cargo">Engenheiro(a) de Machine Learning</h3>
+        <p class="empresa">EducaCode</p>
+        <p class="local"><span class="cidade">Salvador</span> - <span class="uf">BA</span></p>
+        <span class="modelo">Híbrido</span>
+        <p class="salario">R$ 13.900,00</p>
+        <ul class="tecnologias"><li>Python</li><li>PyTorch</li><li>MLOps</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=10">Candidatar-se</a>
+      </div>
+      <div class="vaga hibrido encerrada" id="vaga-11" data-nivel="Estágio" data-salario="2000" data-publicada="2026-12-01">
+        <span class="selo-encerrada">Encerrada</span>
+        <h3 class="cargo">Estágio em Análise de Dados</h3>
+        <p class="empresa">GovData</p>
+        <p class="local"><span class="cidade">Brasília</span> - <span class="uf">DF</span></p>
+        <span class="modelo">Híbrido</span>
+        <p class="salario">R$ 2.000,00</p>
+        <ul class="tecnologias"><li>Python</li><li>Excel</li><li>SQL</li></ul>
+        <span class="botao-desativado">Inscrições encerradas</span>
+      </div>
+      <div class="vaga destaque remoto" id="vaga-12" data-nivel="Pleno" data-salario="9800" data-publicada="2026-12-05">
+        <span class="selo-destaque">⭐ Vaga em destaque</span>
+        <h3 class="cargo">Desenvolvedor(a) Python Pleno</h3>
+        <p class="empresa">Mobi Rides</p>
+        <p class="local"><span class="cidade">Fortaleza</span> - <span class="uf">CE</span></p>
+        <span class="modelo">Remoto</span>
+        <p class="salario">R$ 9.800,00</p>
+        <ul class="tecnologias"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+        <a class="botao botao-candidatar" href="vaga.html?id=12">Candidatar-se</a>
+      </div>
+      </section>
+    </div>
+  </main>
+  <footer class="rodape">
+    <p>Soup Lab · site de treino do Módulo 22 (Python Impressionador) · todos os dados são <strong>fictícios</strong>.</p>
+  </footer>
+</body>
+</html>

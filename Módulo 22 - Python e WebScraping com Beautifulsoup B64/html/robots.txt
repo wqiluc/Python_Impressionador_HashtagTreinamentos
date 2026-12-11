@@ -1,0 +1,9 @@
+# robots.txt do Soup Lab — regras para robôs (aula 192)
+User-agent: *
+Disallow: /rascunhos/
+Disallow: /admin/
+Allow: /
+Crawl-delay: 1
+
+User-agent: RoboMalvado
+Disallow: /

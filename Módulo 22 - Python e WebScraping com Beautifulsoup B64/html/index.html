@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início · Soup Lab</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/index.html"><img src="/img/logo.svg" alt="Logo do Soup Lab" width="34" height="34"> Soup Lab</a>
+    <nav class="menu">
+      <ul>
+        <li><a href="/index.html" class="ativo">Início</a></li>
+        <li><a href="/noticias.html">Notícias</a></li>
+        <li><a href="/vagas.html">Vagas</a></li>
+        <li><a href="/produto.html">Produto</a></li>
+        <li><a href="/cripto.html">Cripto</a></li>
+        <li><a href="/ofertas.html">Ofertas</a></li>
+        <li><a href="/campeonato.html">Liga</a></li>
+        <li><a href="/livraria/index.html">Livraria</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="faixa-aviso">🧪 Site de treino — tudo aqui é fictício e roda no seu computador.</div>
+  <main class="container">
+    <section class="hero">
+      <h1 id="titulo">Soup Lab 🥣</h1>
+      <p class="subtitulo">O site de treino do Módulo 22 — Web Scraping com BeautifulSoup.</p>
+    </section>
+    <p id="descricao">Cada página abaixo foi feita para uma aula. Tudo aqui é <strong>fictício</strong> e roda no seu
+      computador, então o código dos notebooks funciona hoje, amanhã e daqui a cinco anos.</p>
+    <h2>Páginas do laboratório</h2>
+    <div class="grade" id="paginas">
+      <a class="cartao cartao-pagina" href="/noticias.html">
+        <span class="aulas">Aula 187</span>
+        <h3>📰 Diário Lab</h3>
+        <p>Portal de notícias: títulos, links, autores e datas.</p>
+      </a>
+      <a class="cartao cartao-pagina" href="/vagas.html">
+        <span class="aulas">Aula 188</span>
+        <h3>💼 Vagas Lab</h3>
+        <p>Vagas com várias classes, atributos data-* e tecnologias.</p>
+      </a>
+      <a class="cartao cartao-pagina" href="/produto.html">
+        <span class="aulas">Aula 189 · 192</span>
+        <h3>💻 Ficha de produto</h3>
+        <p>Tabela técnica, avaliações, breadcrumb e JSON-LD.</p>
+      </a>
+      <a class="cartao cartao-pagina" href="/cripto.html">
+        <span class="aulas">Aula 190 · 192</span>
+        <h3>🪙 CriptoLab</h3>
+        <p>Ranking de criptomoedas com linhas carregadas por JavaScript.</p>
+      </a>
+      <a class="cartao cartao-pagina" href="/ofertas.html">
+        <span class="aulas">Aula 191</span>
+        <h3>🏷️ Ofertas Lab</h3>
+        <p>Vitrine com campos faltando — perfeita para quebrar o código.</p>
+      </a>
+      <a class="cartao cartao-pagina" href="/campeonato.html">
+        <span class="aulas">Aula 192</span>
+        <h3>⚽ Liga Lab</h3>
+        <p>Tabelas HTML prontas para o pandas.read_html.</p>
+      </a>
+      <a class="cartao cartao-pagina" href="/arquivo/pagina-1.html">
+        <span class="aulas">Aula 192</span>
+        <h3>🗂️ Arquivo de notícias</h3>
+        <p>Três páginas ligadas pelo botão “Próxima”.</p>
+      </a>
+      <a class="cartao cartao-pagina" href="/login.html">
+        <span class="aulas">Aula 192</span>
+        <h3>🔐 Área do assinante</h3>
+        <p>Login com token escondido e cookie de sessão.</p>
+      </a>
+      <a class="cartao cartao-pagina" href="/livraria/index.html">
+        <span class="aulas">Aula 193</span>
+        <h3>📚 Livraria Lab</h3>
+        <p>O miniprojeto: catálogo paginado + página de cada livro.</p>
+      </a>
+    </div>
+    <h2>Erros simulados (aula 191)</h2>
+    <ul id="lista-erros">
+      <li><a href="/erros/lento?segundos=3">/erros/lento</a> — demora para responder</li>
+      <li><a href="/erros/instavel?falhas=2">/erros/instavel</a> — falha (503) nas primeiras tentativas</li>
+      <li><a href="/erros/protegido">/erros/protegido</a> — bloqueia robôs sem User-Agent (403)</li>
+      <li><a href="/erros/limite">/erros/limite</a> — limite de acessos (429)</li>
+      <li><a href="/erros/sem-charset">/erros/sem-charset</a> — acentos quebrados</li>
+      <li><a href="/pagina-que-nao-existe.html">/pagina-que-nao-existe.html</a> — o clássico 404</li>
+    </ul>
+  </main>
+  <footer class="rodape">
+    <p>Soup Lab · site de treino do Módulo 22 (Python Impressionador) · todos os dados são <strong>fictícios</strong>.</p>
+  </footer>
+</body>
+</html>
